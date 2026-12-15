@@ -1,0 +1,10 @@
+{
+  "purpose": "Local design preview. Source photography is used to explore composition; rights, exact local SKU packaging and public copy must be confirmed before launch.",
+  "products": [
+    {"id":"cream","page":"https://klapp-skincare.com/products/triple-action-moisture-day-night-cream","image":"https://klapp-skincare.com/cdn/shop/files/C4001BALANCEMoistureDayandNightCream.png?v=1757425930&width=1200"},
+    {"id":"mask","page":"https://klapp-skincare.com/products/triple-action-moisture-sheet-mask","image":"https://klapp-skincare.com/cdn/shop/files/C4005_BALANCE_Sheet_Mask.png?v=1757427144&width=1000"},
+    {"id":"cleanser","page":"https://www.klapp-skincare.sg/products/triple-action-cleansing-gel","image":"https://www.klapp-skincare.sg/cdn/shop/files/MLPCleansingGel_800x.png?v=1784173302"},
+    {"id":"waxcream","page":"https://www.starpilwax.com/products/starsoft-intensive-post-wax-cream-200ml","image":"https://www.starpilwax.com/cdn/shop/products/StarsoftAcidCreamMockUp.png?v=1762457637&width=1200"},
+    {"id":"emulsion","page":"https://www.starpilwax.com/products/starsoft-post-wax-lotion-200ml","image":"https://www.starpilwax.com/cdn/shop/products/StarsoftEmulsionMockUp.png?v=1762457638&width=1200"}
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "index": 0,
+    "product": "cream",
+    "path": "homecare/image-production/drafts/cream-unique-touch-v1.png",
+    "sha256": "332be9025536d734fb8034e4b1db936e975aa98330291010657e4301503baee9",
+    "bytes": 4240480,
+    "status": "draft_not_final"
+  },
+  {
+    "index": 1,
+    "product": "mask",
+    "path": "homecare/image-production/drafts/mask-unique-touch-v1.png",
+    "sha256": "8bb912e864f202c8fe9a090ac2fdcad87d355fbd127c8d63be261ad559748262",
+    "bytes": 4343516,
+    "status": "draft_not_final"
+  },
+  {
+    "index": 2,
+    "product": "cleanser",
+    "path": "homecare/image-production/drafts/cleanser-unique-touch-v1.png",
+    "sha256": "9b6fe79a901639fdf42dfdc4a50b34baa2c35dce17a177991dcf0e07f2ec2f04",
+    "bytes": 4190329,
+    "status": "draft_not_final"
+  },
+  {
+    "index": 3,
+    "product": "waxcream",
+    "path": "homecare/image-production/drafts/waxcream-unique-touch-v1.png",
+    "sha256": "e9382661a3bd59655483590967edf45b14907aae9f9890fd0867694b819a1657",
+    "bytes": 4610975,
+    "status": "draft_not_final"
+  },
+  {
+    "index": 4,
+    "product": "emulsion",
+    "path": "homecare/image-production/drafts/emulsion-unique-touch-v1.png",
+    "sha256": "008d84bb79a38d3b671ff70a97fa59a72f10e199fbe824f6aab6a0b99f83d553",
+    "bytes": 4487971,
+    "status": "draft_not_final"
+  }
+]

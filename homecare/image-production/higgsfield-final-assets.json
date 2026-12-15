@@ -1,0 +1,306 @@
+{
+  "provider": "Higgsfield",
+  "model": "seedream_5_5",
+  "status": "completed_reviewed",
+  "method": "Original product photographs uniformly scaled and alpha-composited in Higgsfield over its generated studio background. Product labels were not regenerated.",
+  "backdrop": {
+    "index": 5,
+    "job_id": "9cca3121-c35a-427e-a81b-8b6706038e68",
+    "status": "completed",
+    "type": "image",
+    "model": "seedream_5_5",
+    "short_id": "9cca3121c35a",
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/hf_20261215_183117_9cca3121-c35a-427e-a81b-8b6706038e68.png",
+    "file_name": "hf_20261215_183117_9cca3121-c35a-427e-a81b-8b6706038e68.png"
+  },
+  "products": [
+    {
+      "product": "cream",
+      "source_sha256": "f08460aec46db61b17de5f1811078547a91466500e99252f6b7cc9ba6d13bfe4",
+      "foreground_method": "Original source alpha; uniform Lanczos scaling only; no regenerated packaging",
+      "position": [
+        394,
+        488
+      ],
+      "dimensions": [
+        1260,
+        1150
+      ],
+      "baseline": 1638,
+      "opaque_pixels_verified": 1361032,
+      "opaque_foreground_max_rgb_difference": 0,
+      "png": {
+        "media_id": "b55385cd-9869-4942-800f-d1856c5e8ea4",
+        "type": "image/png",
+        "file": "cream-unique-touch-final.png",
+        "sha256": "7d3f116c0f2ad9ffc9485525c2da3e72f75d12480da2783b460b36151e49940a",
+        "bytes": 3148670,
+        "upload_status": 200,
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/b55385cd-9869-4942-800f-d1856c5e8ea4.png",
+        "path": "homecare/assets/generated/cream-unique-touch-final.png"
+      },
+      "webp": {
+        "media_id": "ff285958-6951-46f0-849a-e71b90970fc3",
+        "type": "image/webp",
+        "file": "cream-unique-touch-final.webp",
+        "sha256": "3c76e98824132ac3bcc91e75ef0f650a40f89160b758d06da5825b722935c000",
+        "bytes": 48394,
+        "upload_status": 200,
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/ff285958-6951-46f0-849a-e71b90970fc3.webp",
+        "path": "homecare/assets/generated/cream-unique-touch-final.webp"
+      },
+      "title": "KLAPP Day + Night Cream",
+      "master_dimensions": [
+        2048,
+        2048
+      ],
+      "web_dimensions": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "product": "mask",
+      "source_sha256": "ba92e7724bb585b9afdcee154c21d06dde54a239aa49025e697b5b0acfec7150",
+      "foreground_method": "Original source alpha; uniform Lanczos scaling only; no regenerated packaging",
+      "position": [
+        433,
+        238
+      ],
+      "dimensions": [
+        1181,
+        1400
+      ],
+      "baseline": 1638,
+      "opaque_pixels_verified": 1610544,
+      "opaque_foreground_max_rgb_difference": 0,
+      "png": {
+        "media_id": "63be8b36-facd-4cee-a5b0-6bf923f240ae",
+        "type": "image/png",
+        "file": "mask-unique-touch-final.png",
+        "sha256": "e583a6a1cd6c4a0eefe2f65acc9f39bed33b7f5def85f9b87a320e0e1c2ada9a",
+        "bytes": 3373731,
+        "upload_status": 200,
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/63be8b36-facd-4cee-a5b0-6bf923f240ae.png",
+        "path": "homecare/assets/generated/mask-unique-touch-final.png"
+      },
+      "webp": {
+        "media_id": "6cd5a5b6-c63c-4139-af23-724587311513",
+        "type": "image/webp",
+        "file": "mask-unique-touch-final.webp",
+        "sha256": "5d029b84e6adfeba50351e9fe296b3bf165b14bb94afc74d4a402ec7a0c6d391",
+        "bytes": 95168,
+        "upload_status": 200,
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/6cd5a5b6-c63c-4139-af23-724587311513.webp",
+        "path": "homecare/assets/generated/mask-unique-touch-final.webp"
+      },
+      "title": "KLAPP Moisture Sheet Mask",
+      "master_dimensions": [
+        2048,
+        2048
+      ],
+      "web_dimensions": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "product": "cleanser",
+      "source_sha256": "3cc8138319288e64c75ca80a426055fe2706a43dc981190c0bb84d6afbff182d",
+      "foreground_method": "Original source alpha; uniform Lanczos scaling only; no regenerated packaging",
+      "position": [
+        870,
+        238
+      ],
+      "dimensions": [
+        307,
+        1400
+      ],
+      "baseline": 1638,
+      "opaque_pixels_verified": 358517,
+      "opaque_foreground_max_rgb_difference": 0,
+      "png": {
+        "media_id": "18fe6946-cf27-46ac-80e2-40c61eb2d815",
+        "type": "image/png",
+        "file": "cleanser-unique-touch-final.png",
+        "sha256": "7f0873356b5ff36f66ebe9430e482f2a6230f118206b91692b1b69ac7793d4ae",
+        "bytes": 3854723,
+        "upload_status": 200,
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/18fe6946-cf27-46ac-80e2-40c61eb2d815.png",
+        "path": "homecare/assets/generated/cleanser-unique-touch-final.png"
+      },
+      "webp": {
+        "media_id": "55f3c8ce-e16b-4d70-81b0-ffd5cc480f6e",
+        "type": "image/webp",
+        "file": "cleanser-unique-touch-final.webp",
+        "sha256": "10102c9ad0be9e88c67d8820131e6843b450d53df89859af865499e7a897bc0f",
+        "bytes": 49904,
+        "upload_status": 200,
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/55f3c8ce-e16b-4d70-81b0-ffd5cc480f6e.webp",
+        "path": "homecare/assets/generated/cleanser-unique-touch-final.webp"
+      },
+      "title": "KLAPP Cleansing Gel",
+      "master_dimensions": [
+        2048,
+        2048
+      ],
+      "web_dimensions": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "product": "waxcream",
+      "source_sha256": "a23de7047e3f789e49baa3a0ab9ee697201ebe75372083b64a2ab5aa65f9f6e9",
+      "foreground_method": "Original source alpha; uniform Lanczos scaling only; no regenerated packaging",
+      "position": [
+        394,
+        615
+      ],
+      "dimensions": [
+        1260,
+        1023
+      ],
+      "baseline": 1638,
+      "opaque_pixels_verified": 1070552,
+      "opaque_foreground_max_rgb_difference": 0,
+      "png": {
+        "media_id": "d37d4f7f-2ac9-4440-b102-125f12047740",
+        "type": "image/png",
+        "file": "waxcream-unique-touch-final.png",
+        "sha256": "47498aeb887578964c1d7494b93a60ae5eca54bc3d8442544b9f862601ec0116",
+        "bytes": 4089994,
+        "upload_status": 200,
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/d37d4f7f-2ac9-4440-b102-125f12047740.png",
+        "path": "homecare/assets/generated/waxcream-unique-touch-final.png"
+      },
+      "webp": {
+        "media_id": "4652b7ea-386a-4a89-9cd7-22332156e051",
+        "type": "image/webp",
+        "file": "waxcream-unique-touch-final.webp",
+        "sha256": "f1d47c8707beef1d1916227f0ed13d921ded80f28ae1502c0101b06ee9859cea",
+        "bytes": 117136,
+        "upload_status": 200,
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/4652b7ea-386a-4a89-9cd7-22332156e051.webp",
+        "path": "homecare/assets/generated/waxcream-unique-touch-final.webp"
+      },
+      "title": "Starpil Starsoft Acid Cream",
+      "master_dimensions": [
+        2048,
+        2048
+      ],
+      "web_dimensions": [
+        1200,
+        1200
+      ]
+    },
+    {
+      "product": "emulsion",
+      "source_sha256": "6212a6d807a7514a26871929fc309bb9e64a5932ff1b0ea860b8712f77d3e625",
+      "foreground_method": "Original source alpha; uniform Lanczos scaling only; no regenerated packaging",
+      "position": [
+        829,
+        238
+      ],
+      "dimensions": [
+        390,
+        1400
+      ],
+      "baseline": 1638,
+      "opaque_pixels_verified": 360774,
+      "opaque_foreground_max_rgb_difference": 0,
+      "png": {
+        "media_id": "816e25e4-dc44-4e1d-a3a0-8700e4b5da1a",
+        "type": "image/png",
+        "file": "emulsion-unique-touch-final.png",
+        "sha256": "03ba1d4f5e334055514238192e9ab521520078942c3c06c11886dad272fb639a",
+        "bytes": 4289573,
+        "upload_status": 200,
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/816e25e4-dc44-4e1d-a3a0-8700e4b5da1a.png",
+        "path": "homecare/assets/generated/emulsion-unique-touch-final.png"
+      },
+      "webp": {
+        "media_id": "e337ed75-d563-4965-878d-0b6bb7b6330f",
+        "type": "image/webp",
+        "file": "emulsion-unique-touch-final.webp",
+        "sha256": "8e299e3a22173ae743405a2dc0db650a1d3ef2fbee06bdbd60e031da86b30032",
+        "bytes": 91488,
+        "upload_status": 200,
+        "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/e337ed75-d563-4965-878d-0b6bb7b6330f.webp",
+        "path": "homecare/assets/generated/emulsion-unique-touch-final.webp"
+      },
+      "title": "Starpil Starsoft Post Epil Emulsion",
+      "master_dimensions": [
+        2048,
+        2048
+      ],
+      "web_dimensions": [
+        1200,
+        1200
+      ]
+    }
+  ],
+  "preview": {
+    "media_id": "093f67b6-7979-4370-adc4-b44bed75f3c7",
+    "type": "image/jpeg",
+    "file": "unique-touch-products-preview.jpg",
+    "sha256": "f4df3658f0c9f8cd25d1209acb20676c503793e0fd1823268abe5e96561a170a",
+    "bytes": 177399,
+    "upload_status": 200,
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/093f67b6-7979-4370-adc4-b44bed75f3c7.jpg",
+    "path": "homecare/assets/generated/unique-touch-products-preview.jpg"
+  },
+  "total_credits": 9,
+  "website_integration": {
+    "page": "/homecare/",
+    "product_layers": [
+      {
+        "product": "cream",
+        "file": "homecare/assets/generated/cream-product.webp",
+        "dimensions": [
+          1000,
+          913
+        ],
+        "sha256": "3508960f9f06b927342f219f6fcba62b81b5cbdbddef65f51ee6590024541a95"
+      },
+      {
+        "product": "mask",
+        "file": "homecare/assets/generated/mask-product.webp",
+        "dimensions": [
+          844,
+          1000
+        ],
+        "sha256": "9269874f5bb7143d5d49101c943630321bb4091f9c8d2ba23c9b98d1805ad9aa"
+      },
+      {
+        "product": "cleanser",
+        "file": "homecare/assets/generated/cleanser-product.webp",
+        "dimensions": [
+          219,
+          1000
+        ],
+        "sha256": "f7f0692727fbd1086795b063b56976160e6d7869b6d7009dc9192c3ec09f9486"
+      },
+      {
+        "product": "waxcream",
+        "file": "homecare/assets/generated/waxcream-product.webp",
+        "dimensions": [
+          1000,
+          812
+        ],
+        "sha256": "f170d4e86b59fa5db5f1710e8c17569bc1b068583e011baa9838cc49e8fed464"
+      },
+      {
+        "product": "emulsion",
+        "file": "homecare/assets/generated/emulsion-product.webp",
+        "dimensions": [
+          279,
+          1000
+        ],
+        "sha256": "cc7777ac5b8ff56c869024f3ef5fcf911ce5c9f09e936a93447c4e552ca6f8ed"
+      }
+    ],
+    "background": "homecare/assets/generated/unique-touch-studio-backplate.webp",
+    "blending": "Feathered radial mask on a separate stationary background layer; photo and backdrop share the zoom transition."
+  }
+}

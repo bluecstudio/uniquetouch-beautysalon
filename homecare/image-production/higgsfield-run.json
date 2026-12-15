@@ -1,0 +1,92 @@
+{
+  "state": "completed_reviewed",
+  "jobs": [
+    {
+      "index": 0,
+      "job_id": "2ad4cc42-f401-4676-a4d1-3bfc059b362f",
+      "status": "completed",
+      "type": "image",
+      "model": "seedream_5_5",
+      "short_id": "2ad4cc42f401",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/hf_20261215_182512_2ad4cc42-f401-4676-a4d1-3bfc059b362f.png",
+      "file_name": "hf_20261215_182512_2ad4cc42-f401-4676-a4d1-3bfc059b362f.png"
+    },
+    {
+      "index": 1,
+      "job_id": "fc73db49-2f4b-4530-a67d-e2bbba923e18",
+      "status": "completed",
+      "type": "image",
+      "model": "seedream_5_5",
+      "short_id": "fc73db492f4b",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/hf_20261215_182511_fc73db49-2f4b-4530-a67d-e2bbba923e18.png",
+      "file_name": "hf_20261215_182511_fc73db49-2f4b-4530-a67d-e2bbba923e18.png"
+    },
+    {
+      "index": 2,
+      "job_id": "156f9ca2-8ac5-427c-9bd3-d4c73242f602",
+      "status": "completed",
+      "type": "image",
+      "model": "seedream_5_5",
+      "short_id": "156f9ca28ac5",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/hf_20261215_182507_156f9ca2-8ac5-427c-9bd3-d4c73242f602.png",
+      "file_name": "hf_20261215_182507_156f9ca2-8ac5-427c-9bd3-d4c73242f602.png"
+    },
+    {
+      "index": 3,
+      "job_id": "452ec1ba-9c96-46d0-855b-4824241b24b1",
+      "status": "completed",
+      "type": "image",
+      "model": "seedream_5_5",
+      "short_id": "452ec1ba9c96",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/hf_20261215_182511_452ec1ba-9c96-46d0-855b-4824241b24b1.png",
+      "file_name": "hf_20261215_182511_452ec1ba-9c96-46d0-855b-4824241b24b1.png"
+    },
+    {
+      "index": 4,
+      "job_id": "0b7313f6-cbd8-49d1-8d9d-ee960d658749",
+      "status": "completed",
+      "type": "image",
+      "model": "seedream_5_5",
+      "short_id": "0b7313f6cbd8",
+      "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/hf_20261215_182512_0b7313f6-cbd8-49d1-8d9d-ee960d658749.png",
+      "file_name": "hf_20261215_182512_0b7313f6-cbd8-49d1-8d9d-ee960d658749.png"
+    }
+  ],
+  "creditsQuoted": 7.5,
+  "media": [
+    {
+      "index": 0,
+      "media_id": "6ad1b87c-f49f-492a-88ed-f7cbd55e28fe"
+    },
+    {
+      "index": 1,
+      "media_id": "f0a8c3ec-46ad-4dee-a1de-709bb63793c2"
+    },
+    {
+      "index": 2,
+      "media_id": "b780b7be-8237-4d58-9371-0d01ac89b79c"
+    },
+    {
+      "index": 3,
+      "media_id": "c1bd5e93-1d11-4954-ac70-1b4fd7295e0f"
+    },
+    {
+      "index": 4,
+      "media_id": "21168540-7a72-4f9b-9780-fb1ba17ee533"
+    }
+  ],
+  "backplate_job_id": "9cca3121-c35a-427e-a81b-8b6706038e68",
+  "credits_total_quoted": 9,
+  "backplate": {
+    "index": 5,
+    "job_id": "9cca3121-c35a-427e-a81b-8b6706038e68",
+    "status": "completed",
+    "type": "image",
+    "model": "seedream_5_5",
+    "short_id": "9cca3121c35a",
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/hf_20261215_183117_9cca3121-c35a-427e-a81b-8b6706038e68.png",
+    "file_name": "hf_20261215_183117_9cca3121-c35a-427e-a81b-8b6706038e68.png"
+  },
+  "final_assets_manifest": "higgsfield-final-assets.json",
+  "total_credits": 9
+}

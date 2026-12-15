@@ -1,0 +1,80 @@
+[
+  {
+    "product": "cream",
+    "file": "cream-product.webp",
+    "dimensions": [
+      1000,
+      913
+    ],
+    "media_id": "a927cd22-aacd-4657-92e9-7f11dcb04d78",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/a927cd22-aacd-4657-92e9-7f11dcb04d78.webp",
+    "bytes": 50956,
+    "sha256": "3508960f9f06b927342f219f6fcba62b81b5cbdbddef65f51ee6590024541a95",
+    "upload_status": 200
+  },
+  {
+    "product": "mask",
+    "file": "mask-product.webp",
+    "dimensions": [
+      844,
+      1000
+    ],
+    "media_id": "6398de7a-14a8-40ae-ac99-a7f0f179187f",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/6398de7a-14a8-40ae-ac99-a7f0f179187f.webp",
+    "bytes": 111952,
+    "sha256": "9269874f5bb7143d5d49101c943630321bb4091f9c8d2ba23c9b98d1805ad9aa",
+    "upload_status": 200
+  },
+  {
+    "product": "cleanser",
+    "file": "cleanser-product.webp",
+    "dimensions": [
+      219,
+      1000
+    ],
+    "media_id": "bf5b3ba2-8896-42cd-97a9-847e1e69585f",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/bf5b3ba2-8896-42cd-97a9-847e1e69585f.webp",
+    "bytes": 16318,
+    "sha256": "f7f0692727fbd1086795b063b56976160e6d7869b6d7009dc9192c3ec09f9486",
+    "upload_status": 200
+  },
+  {
+    "product": "waxcream",
+    "file": "waxcream-product.webp",
+    "dimensions": [
+      1000,
+      812
+    ],
+    "media_id": "4865d355-e0d2-4206-9754-3b7050b3035a",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/4865d355-e0d2-4206-9754-3b7050b3035a.webp",
+    "bytes": 186780,
+    "sha256": "f170d4e86b59fa5db5f1710e8c17569bc1b068583e011baa9838cc49e8fed464",
+    "upload_status": 200
+  },
+  {
+    "product": "emulsion",
+    "file": "emulsion-product.webp",
+    "dimensions": [
+      279,
+      1000
+    ],
+    "media_id": "61743d01-0f94-4f3d-bd83-e994cd71317f",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/61743d01-0f94-4f3d-bd83-e994cd71317f.webp",
+    "bytes": 94286,
+    "sha256": "cc7777ac5b8ff56c869024f3ef5fcf911ce5c9f09e936a93447c4e552ca6f8ed",
+    "upload_status": 200
+  },
+  {
+    "product": "unique-touch-studio-backplate",
+    "file": "unique-touch-studio-backplate.webp",
+    "dimensions": [
+      1600,
+      1600
+    ],
+    "media_id": "d13c251d-3bf9-48bc-a74d-1d49db68cf5b",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3CR5LIWZajF33NQFw3rUXj4hzIc/d13c251d-3bf9-48bc-a74d-1d49db68cf5b.webp",
+    "bytes": 53638,
+    "sha256": "fea5a4dcdbce7018fb719d41725f907d5050bd96c02e07497b55ec5a8380a289",
+    "upload_status": 200
+  }
+]
