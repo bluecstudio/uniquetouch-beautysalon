@@ -4666,40 +4666,68 @@ function svcNavigate(direction) {
 }
 
 // ── Drag handlers ──────────────────────────────────────────────
+// The carousel shell is 600px tall but the cards only occupy the middle slice.
+// A touch above or below the cards used to still latch svcIsDragging=true
+// (pan-y let the browser scroll vertically, but the drag state was still on
+// and could swallow the follow-up tap). The handlers below only start a drag
+// when the initial pointer is inside a .svc-card, and the first ~10px of a
+// touch is direction-locked — a mostly-vertical gesture releases the drag so
+// the page scrolls cleanly through the carousel instead of being read as a
+// horizontal swipe.
 (function() {
   var shell = document.getElementById('carouselShell');
+  var startY       = 0;
+  var dirLocked    = false;
+  var dirIsHorizontal = false;
+  var DIR_LOCK_PX  = 10;
 
-  function onStart(x) {
+  function onStart(x, y, target) {
     if (svcIsAnimating) return;
-    svcIsDragging  = true;
-    svcDragStartX  = x;
-    svcLastX       = x;
-    svcLastTime    = Date.now();
+    // Only start a drag when the pointer is actually on a card (center or
+    // side). Taps on the empty shell area above/below the cards fall through
+    // to normal page scrolling.
+    if (!target || !target.closest || !target.closest('.svc-card')) return;
+    svcIsDragging   = true;
+    svcDragStartX   = x;
+    startY          = y;
+    svcLastX        = x;
+    svcLastTime     = Date.now();
     svcLastVelocity = 0;
-    svcDragDelta   = 0;
+    svcDragDelta    = 0;
+    dirLocked       = false;
+    dirIsHorizontal = false;
   }
 
-  function onMove(x) {
+  function onMove(x, y) {
     if (!svcIsDragging) return;
+    // Direction lock on the first ~10px: if the gesture is more vertical
+    // than horizontal, release the drag so the browser's own vertical pan
+    // (shell is touch-action: pan-y) takes over cleanly.
+    if (!dirLocked) {
+      var dx = Math.abs(x - svcDragStartX);
+      var dy = Math.abs(y - startY);
+      if (dx > DIR_LOCK_PX || dy > DIR_LOCK_PX) {
+        dirLocked = true;
+        dirIsHorizontal = dx > dy;
+        if (!dirIsHorizontal) {
+          svcIsDragging = false;
+          var centerSlot = svcSlots.find(function(s) { return s.offset === 0; });
+          if (centerSlot) svcApplyStyle(centerSlot.el, 0, 0, true);
+          return;
+        }
+      }
+    }
     var now = Date.now(), dt = now - svcLastTime;
     if (dt > 0) svcLastVelocity = (x - svcLastX) / dt;
     svcLastX    = x;
     svcLastTime = now;
     svcDragDelta = x - svcDragStartX;
-    // Only the center card tracks the pointer while held — side cards stay
-    // put until a switch actually commits (svcNavigate moves everything).
-    // The raw delta above still drives onEnd()'s distance/velocity decision
-    // unclamped; only the visible transform is eased so the card resists and
-    // stays close to center (elastic/rubber-band feel) instead of following
-    // the pointer across the whole viewport.
     var centerSlot = svcSlots.find(function(s) { return s.offset === 0; });
     if (centerSlot) {
       var visualDelta = svcElasticDelta(svcDragDelta, SVC_DRAG_MAX_TRAVEL);
       centerSlot.el.style.transition = 'none';
       centerSlot.el.style.transform = 'translate(calc(-50% + ' + visualDelta + 'px), -50%)';
     }
-    // Title is intentionally untouched here — it only reacts once a switch
-    // commits (svcNavigate -> svcShowcaseCrossfade), not on every drag frame.
   }
 
   function onEnd() {
@@ -4717,12 +4745,17 @@ function svcNavigate(direction) {
     }
   }
 
-  shell.addEventListener('mousedown',  function(e) { onStart(e.clientX); });
-  window.addEventListener('mousemove', function(e) { onMove(e.clientX);  });
+  shell.addEventListener('mousedown',  function(e) { onStart(e.clientX, e.clientY, e.target); });
+  window.addEventListener('mousemove', function(e) { onMove(e.clientX, e.clientY);  });
   window.addEventListener('mouseup',   onEnd);
 
-  shell.addEventListener('touchstart', function(e) { onStart(e.touches[0].clientX); }, { passive: true });
-  window.addEventListener('touchmove', function(e) { onMove(e.touches[0].clientX);  }, { passive: true });
+  shell.addEventListener('touchstart', function(e) {
+    onStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
+  }, { passive: true });
+  window.addEventListener('touchmove', function(e) {
+    if (!svcIsDragging) return;
+    onMove(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
   window.addEventListener('touchend',  onEnd);
 
   shell.addEventListener('click', function(e) {
@@ -7451,21 +7484,15 @@ document.addEventListener("DOMContentLoaded", () => {
         // uses, and for the same reason: the scroll-lock's wheel handler
         // fires on every qualifying event while locked.
         if (_reviewsReversing) return;
-        // A forward autoplay still in flight has no graded landing. Both
-        // closes assume the beat they undo actually FINISHED — unwindTL
-        // starts by priming the corner frame onto .courses-card and driving
-        // the content out, which is the same set of properties releaseTL is
-        // still driving in. Measured with a reverse gesture ~2.2s into the
-        // 3.2s release: the two fought over --card-border-opacity, releaseTL
-        // won it back to 1 while unwindTL had already faded
-        // .course-card-inner to 0, and the card's whole rotating conic
-        // gradient rendered as a solid gold rectangle. hardReverseReset()
-        // reverses the in-flight timeline itself, which is the only correct
-        // answer mid-beat — and it is what the step 1/2 mid-autoplay clamps
-        // in onUpdate already do. This covers the paths that reach here
-        // WITHOUT going through those clamps: the three scroll-lock input
-        // handlers, #courses' pin, and the committed branch.
-        if (overlayTL.isActive() || quickOverlayTL.isActive() || releaseTL.isActive() || captionSwapTL.isActive()) { hardReverseReset(); return; }
+        // Nothing happens while any forward autoplay is still in flight —
+        // the user's "no skipping while loading" rule: the beat has to land
+        // before any reverse (graded or hard) is honoured. The scroll-lock
+        // handlers are already swallowing scroll in both directions through
+        // this window (preventDefault on wheel/touchmove/keydown), so the
+        // page itself cannot move either. A reverse gesture that arrives
+        // here during autoplay is simply dropped; the user can scroll back
+        // the moment the beat finishes and the HELD branch below picks it up.
+        if (overlayTL.isActive() || quickOverlayTL.isActive() || releaseTL.isActive() || captionSwapTL.isActive()) return;
         if (step === 2 || committed) { if (_coursesRoundTripDone) quickCloseToReviews(); else unwindToCaption(); return; }
         if (step === 1) { exitToReviews(); return; }
       }
@@ -7771,33 +7798,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (step === 1) {
               if (overlayTL.progress() < 1) {
-                // Still autoplaying — hard-clamp regardless of how far a
-                // burst tried to move past this point, UNLESS the user is
-                // genuinely reversing hard enough to clear the same
-                // reverseAccum threshold the "held, settled" branch below
-                // already escapes on. Without this, a fast reverse mid-
-                // autoplay had no exit at all short of a single scroll delta
-                // large enough to jump clean past this pin's own `start` in
-                // one tick (rare for real trackpad/wheel input, whose deltas
-                // are much smaller than that) — confirmed live: the clamp
-                // just re-snapped to lockY every tick, reading as the page
-                // refusing to scroll back, and on the rare jump big enough to
-                // escape via onLeaveBack, doing so mid-flight (instead of via
-                // this same reset) left cornerFrame/#reviewsFadeOut mid-
-                // tween, which is what broke the NEXT forward pass's reveal.
-                if (reverseAccum > REVERSE_ACCUM_TOLERANCE) { hardReverseReset(); return; }
+                // Hard-locked while the reveal is actually autoplaying —
+                // scroll clamped at lockY in both directions, accumulators
+                // zeroed so attempted gestures are dropped rather than
+                // queued. The user's "no skipping while loading" rule.
                 if (Math.abs(raw - lockY) > SNAP_TOLERANCE) {
                   self.scroll(lockY);
-                  // Re-anchor prevRaw to the corrected position — this
-                  // corrective jump is JS-driven, not the user reversing.
-                  // Without this, the NEXT tick reads a raw scroll lower than
-                  // this tick's pre-correction raw and reverseAccum misreads
-                  // that as a genuine backward gesture, firing
-                  // hardReverseReset() mid ordinary forward autoplay before
-                  // it ever finishes (same class of bug already fixed for
-                  // Phase 2's hold — see holdForwardAccum's own comment).
                   prevRaw = lockY;
                 }
+                reverseAccum = 0;
+                forwardAccum = 0;
                 return;
               }
               // Held, settled — overlayTL's own autoplay is done, so the
@@ -7850,10 +7860,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (step === 2) {
               if (releaseTL.progress() < 1) {
-                // Same reverseAccum escape (and prevRaw re-anchoring) as
-                // step 1's own mid-autoplay clamp above — see its comment.
-                if (reverseAccum > REVERSE_ACCUM_TOLERANCE) { hardReverseReset(); return; }
+                // Hard-locked while the release is actually autoplaying —
+                // same reasoning as step 1 above. Accumulators zeroed so a
+                // gesture here is dropped entirely, not queued.
                 if (Math.abs(raw - lockY) > SNAP_TOLERANCE) { self.scroll(lockY); prevRaw = lockY; }
+                reverseAccum = 0;
                 return;
               }
               // Release finished playing. Stay hard-locked (same clamp as
@@ -8907,6 +8918,10 @@ function initServicesReveal() {
       // with the cards, not after them.
       onComplete: () => {
         revealDoneAt = performance.now(); // see the reveal-held branch in onUpdate
+        // Cards and header have genuinely landed — hand interactivity back
+        // now (deferred from triggerReveal() so a tap can't land on a
+        // still-warping card; see that function's own comment).
+        gsap.set('#services', { pointerEvents: 'auto' });
         if (typeof window.playServicesCTA === 'function') window.playServicesCTA();
       },
     }),
@@ -9040,7 +9055,14 @@ function initServicesReveal() {
     _svcStep = 1;
     lockY = raw;
     heroHandoffActive = true;
-    gsap.set('#services', { pointerEvents: 'auto' });
+    // Interactivity is held off until the reveal has actually finished
+    // arriving (see revealTL.onComplete below) — until then the cards and
+    // header are still blurring and sliding into place, and letting a tap
+    // register on a half-rendered card was confirmed to both misfire (hit
+    // the wrong card) and interrupt the animation itself. Handing control
+    // across cleanly at the end mirrors the "no overlapping, things need
+    // time to load" rule the user asked for.
+    gsap.set('#services', { pointerEvents: 'none' });
     startAudioFade();
     // Darken from the hold's resting scrim up toward black in lockstep with
     // the ring/button dissolve below, so the screen visibly dims WHILE the
@@ -9090,6 +9112,15 @@ function initServicesReveal() {
   // of scroll-fighting regression; this stays purely a per-tick position
   // comparison like everything else here.
   const PHASE2_ADVANCE_TOLERANCE = 8; // px — halved per user feedback, so less scroll is needed to leave the hold once expanded
+  // Breathing-room minimum: once the video reaches fullscreen, Phase 3 cannot
+  // fire for this long no matter how many px the visitor has already piled
+  // onto holdForwardAccum. Protects the "hold stops, everyone sees the
+  // fullscreen video for a beat, THEN the reveal" moment from a single
+  // sustained flick that would otherwise plough through both at once —
+  // confirmed need per user feedback ("cannot keep scrolling past it, so it
+  // can have breathing room").
+  const PHASE2_MIN_DWELL_MS = 700;
+  let enterHeroHoldAt = 0;
 
   let lockY = null;
   let released = false;
@@ -9374,6 +9405,7 @@ function initServicesReveal() {
   // bug already fixed for the badge/mask geometry, just for this boundary.
   function enterHeroHold(raw) {
     _heroHoldStep = 1;
+    enterHeroHoldAt = performance.now();
     lockY = raw;
     stopGlide(); // the hold's clamp owns scroll from here
     _revealQueued = false;
@@ -9435,6 +9467,16 @@ function initServicesReveal() {
           onComplete: function () {
             if (_revealQueued && _svcStep === 0 && _heroHoldStep === 1) {
               _revealQueued = false;
+              // Honour the breathing-room dwell even for a gesture that
+              // arrived mid-settle: if the hold hasn't been on screen long
+              // enough yet, schedule the trigger for the moment it has been.
+              var waited = performance.now() - enterHeroHoldAt;
+              if (waited < PHASE2_MIN_DWELL_MS) {
+                setTimeout(function () {
+                  if (_svcStep === 0 && _heroHoldStep === 1) triggerReveal(lockY);
+                }, PHASE2_MIN_DWELL_MS - waited);
+                return;
+              }
               triggerReveal(lockY);
             }
           },
@@ -9927,6 +9969,28 @@ function initServicesReveal() {
             return;
           }
           if (holdForwardAccum > PHASE2_ADVANCE_TOLERANCE) {
+            // Breathing room: even if the gesture that entered the hold has
+            // already piled enough forward delta onto the accumulator, don't
+            // fire the reveal until the fullscreen video has actually been on
+            // screen for a minimum beat. Keeps the "pause between sections"
+            // the user explicitly asked for. The user's gesture may end before
+            // onUpdate fires again, so a timer guarantees the queued reveal
+            // still lands the instant the dwell has been satisfied.
+            var waited = performance.now() - enterHeroHoldAt;
+            if (waited < PHASE2_MIN_DWELL_MS) {
+              if (Math.abs(raw - lockY) > SNAP_TOLERANCE) { self.scroll(lockY); prevRaw = lockY; }
+              if (!_revealQueued) {
+                _revealQueued = true;
+                setTimeout(function () {
+                  if (_revealQueued && _svcStep === 0 && _heroHoldStep === 1 &&
+                      !(_heroSettleTween && _heroSettleTween.isActive())) {
+                    _revealQueued = false;
+                    triggerReveal(lockY);
+                  }
+                }, PHASE2_MIN_DWELL_MS - waited);
+              }
+              return;
+            }
             if (!(_heroSettleTween && _heroSettleTween.isActive())) {
               triggerReveal(raw);
               return;
@@ -9959,25 +10023,19 @@ function initServicesReveal() {
 
         if (_svcStep === 1) {
           if (revealTL.progress() < 1) {
-            // Still autoplaying — hard-clamp regardless of how far a burst
-            // tried to move past this point, UNLESS reverseAccum clears the
-            // same threshold the "held, settled" branch below already
-            // escapes on — mirrors the identical fix on initReviewsReveal()'s
-            // own step 1/2 clamps (see that pin's comment for the full
-            // "confirmed live" reasoning: without this, a fast reverse
-            // mid-autoplay had no escape short of a single scroll delta big
-            // enough to jump clean past this pin's `start` in one tick, and
-            // doing so mid-flight (instead of via resetToIdle()) left
-            // handoffTL/revealTL's participants mid-tween, corrupting the
-            // NEXT forward pass).
-            if (reverseAccum > REVERSE_ACCUM_TOLERANCE) { resetToIdle(); return; }
+            // Hard-locked while the reveal is actually autoplaying: scroll is
+            // clamped at lockY in both directions, and every accumulator is
+            // kept at zero so an attempted gesture here cannot queue up and
+            // surprise-fire the moment the beat finishes. This is the
+            // "cannot scroll past the service section until the reveal is
+            // done" rule — attempts during this window are no-ops, the user
+            // has to actively scroll AGAIN once the beat lands.
             if (Math.abs(raw - lockY) > SNAP_TOLERANCE) {
               self.scroll(lockY);
-              // Re-anchor prevRaw — this corrective jump is JS-driven, not
-              // the user reversing (same fix as Phase 2's hold, see
-              // holdForwardAccum's own comment for the full reasoning).
               prevRaw = lockY;
             }
+            reverseAccum = 0;
+            holdForwardAccum = 0;
             return;
           }
           // Held, settled. Forward movement triggers the handoff; backward
@@ -10061,10 +10119,11 @@ function initServicesReveal() {
 
         if (_svcStep === 2) {
           if (handoffTL.progress() < 1) {
-            // Same reverseAccum escape (and prevRaw re-anchoring) as step 1's
-            // own mid-autoplay clamp above — see its comment.
-            if (reverseAccum > REVERSE_ACCUM_TOLERANCE) { resetToRevealHeld(); return; }
+            // Hard-locked while the handoff is actually autoplaying — same
+            // reasoning as step 1's reveal clamp above. Accumulators zeroed
+            // so a gesture here is dropped entirely, not queued.
             if (Math.abs(raw - lockY) > SNAP_TOLERANCE) { self.scroll(lockY); prevRaw = lockY; }
+            reverseAccum = 0;
             return;
           }
           // Handoff finished playing. Stay clamped to lockY (mirrors the
