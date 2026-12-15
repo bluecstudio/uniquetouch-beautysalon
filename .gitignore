@@ -18,5 +18,6 @@ package-lock.json
 serve.mjs
 screenshot.mjs
 scroll-sim.mjs
+scroll-feel.mjs
 nextjs-transitions/
 wireframe_assets/

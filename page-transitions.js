@@ -30,7 +30,9 @@
   // Editorial caption per destination (by last clean-URL path segment; query ignored).
   var CAPTIONS = {
     'book-your-visit':      ['EXPERT', 'CARE'],
-    'explore-experiences':  ['REAL',  'RESULTS']
+    'explore-experiences':  ['REAL',  'RESULTS'],
+    'homecare':             ['YOUR',  'CARE'],
+    'homecare-preview':     ['YOUR',  'CARE']
   };
 
   // The nav menu's rotating graphic, inlined so it scales crisply.
@@ -39,6 +41,8 @@
     '<ellipse cx="4.62204" cy="4.5" rx="1.54733" ry="4.5" fill="#D4AF37"/>' +
     '<ellipse cx="4.64218" cy="4.55933" rx="1.5" ry="4.642" transform="rotate(90 4.64218 4.55933)" fill="#D4AF37"/>' +
     '</svg>';
+
+  var pageScript = document.currentScript;
 
   var REDUCED = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -105,6 +109,13 @@
     if (raw) { arriving = JSON.parse(raw); sessionStorage.removeItem(BATON_KEY); }
   } catch (e) { arriving = null; }
   if (arriving && (Date.now() - (arriving.t || 0) > 12000)) arriving = null; // stale
+
+  // A page may opt into this exact entrance on a direct load as well.
+  if (!arriving && pageScript && pageScript.hasAttribute('data-pt-direct')) {
+    var directWords = CAPTIONS[fileOf(window.location.href)] ||
+      (pageScript.getAttribute('data-pt-caption') || '').split('|').filter(Boolean);
+    if (directWords.length) arriving = { words: directWords };
+  }
 
   var loaderMode = !!(arriving && arriving.words && arriving.words.length);
   if (arriving) {

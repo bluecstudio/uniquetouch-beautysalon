@@ -632,6 +632,19 @@
       font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 0.95rem;
       line-height: 1.65; color: rgba(244,237,214,0.72); margin-bottom: 1.4rem;
     }
+    .d-book-anchor { display:flex; justify-content:center; }
+    .d-booking-dock:empty { display:none; }
+    @media (max-width:767px) {
+      #detail .detail-content { padding-bottom:calc(120px + env(safe-area-inset-bottom)); }
+      .d-booking-dock:not(:empty) {
+        position:fixed; z-index:8; left:0; right:0; bottom:0;
+        display:flex; justify-content:center;
+        padding:30px 20px calc(20px + env(safe-area-inset-bottom));
+        background:linear-gradient(180deg,rgba(10,9,6,0),rgba(10,9,6,.94) 40%,#0A0906 100%);
+        pointer-events:none;
+      }
+      .d-booking-dock .btn-gold { min-height:44px; pointer-events:auto; }
+    }
 
     /* detail image (right anchor) — pinned to viewport on desktop, in-flow on mobile */
     .detail-image-frame {
@@ -660,7 +673,7 @@
       .detail-content {
         width: 100%; padding: 5.5rem 1.5rem 3rem; gap: 0;
       }
-      .d-title { white-space: normal; font-size: 2.86dvh; }
+      .d-title { white-space: normal; font-size: clamp(2.5rem, 7vw, 3.5rem); }
       .d-intro p { white-space: normal; overflow: visible; }
       .detail-image-frame {
         position: relative; top: auto; right: auto; bottom: auto; left: auto;
@@ -685,44 +698,72 @@
     /* ════════ BOOKING MODAL ════════ */
     #bookingModal { position: fixed; inset: 0; z-index: 40; display: none; }
     #bookingModal.is-active { display: block; }
-    .bm-scrim { position: absolute; inset: 0; background: rgba(5,4,2,0.55); opacity: 0; cursor: pointer; }
+    .bm-scrim {
+      position: absolute; inset: 0;
+      background: rgba(5,4,2,0.72);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      opacity: 0; cursor: pointer;
+    }
     .bm-panel {
       position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) scale(0.94);
-      width: min(440px, calc(100vw - 32px)); height: min(720px, calc(100dvh - 64px));
+      width: min(520px, calc(100vw - 24px)); height: min(820px, calc(100dvh - 32px));
       background: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(180,180,180,0.06) 100%);
       backdrop-filter: blur(35px); -webkit-backdrop-filter: blur(35px);
       border-radius: 22px; border: 1px solid rgba(201,168,76,0.75);
       box-shadow: 0 24px 70px rgba(0,0,0,0.6); overflow: hidden; opacity: 0;
       display: flex; flex-direction: column;
     }
+    @media (min-width: 1024px) {
+      .bm-panel { width: min(620px, calc(100vw - 48px)); height: min(880px, calc(100dvh - 48px)); }
+    }
     .bm-head {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 20px; border-bottom: 1px solid rgba(201,168,76,0.22); flex-shrink: 0;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      padding: 18px 60px; border-bottom: 1px solid rgba(201,168,76,0.22); flex-shrink: 0;
+      min-height: 60px;
     }
     .bm-title {
-      font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 400; color: var(--white);
-      letter-spacing: 0.04em;
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem; font-weight: 500; letter-spacing: 0.05em;
+      text-align: center;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 45%, var(--cream) 70%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      text-shadow: 0 0 24px rgba(201,168,76,0.18);
     }
-    .bm-head-actions { display: flex; align-items: center; gap: 14px; }
-    .bm-newtab {
-      font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 500;
-      letter-spacing: 0.06em; color: var(--muted); text-decoration: none;
-      transition: color 0.25s ease; white-space: nowrap;
-    }
-    .bm-newtab:hover { color: var(--gold); }
     .bm-close {
-      width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.4);
-      background: rgba(0,0,0,0.2); color: var(--white); cursor: pointer; display: grid; place-items: center;
-      transition: background 0.25s ease, transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.45);
+      background: rgba(0,0,0,0.25); color: var(--white); cursor: pointer; display: grid; place-items: center;
+      transition: background 0.25s ease, transform 0.3s cubic-bezier(0.34,1.56,0.64,1), border-color 0.25s ease;
     }
-    .bm-close:hover { background: rgba(201,168,76,0.2); transform: rotate(90deg); }
+    .bm-close:hover { background: rgba(201,168,76,0.22); border-color: var(--gold); transform: translateY(-50%) rotate(90deg); }
     .bm-frame-wrap { flex: 1; position: relative; background: #fff; }
     .bm-frame-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .bm-loading {
       position: absolute; inset: 0; display: grid; place-items: center;
       font-family: 'Montserrat', sans-serif; font-size: 0.8rem; letter-spacing: 0.1em;
       text-transform: uppercase; color: var(--muted); background: var(--bg-card); z-index: 1;
+      transition: opacity 0.35s ease;
     }
+    .bm-loading.is-hidden { opacity: 0; pointer-events: none; }
+
+    .bm-success {
+      position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px; padding: 32px; text-align: center; background: var(--bg-card); z-index: 2;
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .bm-success.is-active { display: flex; opacity: 1; }
+    .bm-success-mark {
+      width: 72px; height: 72px; border-radius: 50%;
+      border: 1.5px solid var(--gold); display: grid; place-items: center;
+      color: var(--gold);
+    }
+    .bm-success-title { font-family: 'Cinzel', serif; font-size: 1.4rem; color: var(--white); letter-spacing: 0.04em; }
+    .bm-success-body { font-family: 'Montserrat', sans-serif; font-size: 0.9rem; line-height: 1.6; color: var(--muted); max-width: 32ch; }
 
     /* ── scroll progress bar ── */
     #scroll-progress {
@@ -779,6 +820,31 @@
     .bm-close:active { transform: rotate(90deg) scale(0.9); }
     .img-slot:active .slot-grad { opacity: 0.55; }
     .tr-row:active .tr-text-base { opacity: 0.7; }
+    /* Homecare follows booking as a smaller, goal-matched next step. */
+    .d-homecare { margin-top:2.4rem; padding-top:2rem; border-top:1px solid rgba(201,168,76,.18); padding-bottom:1rem; width:100%; }
+    .d-homecare[hidden] { display:none; }
+    .d-homecare-card { position:relative; display:grid; grid-template-columns:92px minmax(0,1fr); gap:20px; align-items:center; text-align:left; padding:24px; border-radius:20px; border:1px solid rgba(201,168,76,.28); background:linear-gradient(145deg,rgba(201,168,76,.055),rgba(255,255,255,.02)); color:var(--white); text-decoration:none; isolation:isolate; transition:transform .55s cubic-bezier(.22,.8,.32,1); }
+    .d-homecare-card::before { content:''; position:absolute; inset:-1px; border-radius:inherit; padding:2px; background:conic-gradient(from var(--gradient-angle),#584827 0%,#c7a03c 37%,#f9de90 50%,#c7a03c 63%,#584827 75%,#c7a03c 87%,#f9de90 100%); -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0); mask-composite:exclude; animation:gradient-rotate 10s linear infinite; animation-play-state:paused; opacity:0; transition:opacity .4s cubic-bezier(.22,.8,.32,1); pointer-events:none; }
+    .d-homecare-card:hover,.d-homecare-card:focus-visible { transform:translateY(-3px); }
+    .d-homecare-card:hover::before,.d-homecare-card:focus-visible::before { opacity:1; animation-play-state:running; }
+    .d-homecare-card:active { transform:translateY(0) scale(.99); }
+    .d-homecare-visual { display:flex; align-items:center; justify-content:center; min-height:112px; }
+    .d-homecare-crop { position:relative; display:block; width:min(var(--thumb-width,88px),calc(132px * var(--homecare-ratio))); max-height:132px; overflow:hidden; }
+    .d-homecare-crop img { position:absolute; display:block; max-width:none; pointer-events:none; }
+    .d-homecare-copy { display:block; min-width:0; }
+    .d-homecare-brand { display:flex; align-items:center; gap:12px; font-family:'Montserrat',sans-serif; font-size:.625rem; font-weight:500; letter-spacing:.15em; color:var(--gold); }
+    .d-homecare-brand > span { font-weight:300; letter-spacing:0; color:var(--muted); border-left:1px solid rgba(201,168,76,.3); padding-left:12px; }
+    .d-homecare-name { display:block; margin-top:10px; font-family:'Montserrat',sans-serif; font-size:1.05rem; font-weight:600; line-height:1.4; color:var(--white); }
+    .d-homecare-goal { display:block; margin-top:8px; color:var(--gold-light); font-size:.75rem; font-weight:500; line-height:1.6; }
+    .d-homecare-description { display:block; margin-top:6px; font-family:'Montserrat',sans-serif; font-size:.85rem; font-weight:300; line-height:1.75; color:rgba(244,237,214,.72); }
+    .d-homecare-cta { margin-top:16px; }
+    .d-homecare-card:hover .d-homecare-cta::before,.d-homecare-card:focus-visible .d-homecare-cta::before { width:100%; }
+    .d-homecare-card:hover .d-homecare-cta .btn-label,.d-homecare-card:focus-visible .d-homecare-cta .btn-label { transform:translateX(0); }
+    .menu-panel-inner { height:100%; overflow-y:hidden; }
+    .menu-panel.height-settled .menu-panel-inner { overflow-y:auto; }
+    @media (min-width:768px) and (max-width:1100px) { .d-homecare-card { grid-template-columns:64px minmax(0,1fr); padding:18px; gap:14px; } .d-homecare-crop { --thumb-width:60px; } }
+    @media (max-width:480px) { .d-homecare-card { grid-template-columns:66px minmax(0,1fr); gap:16px; padding:18px; } .d-homecare-crop { --thumb-width:62px; } .d-homecare-name { font-size:1rem; } .d-homecare-cta .btn-label { font-size:.8rem; } }
+    @media (prefers-reduced-motion:reduce) { .d-homecare-card::before { animation:none; } .d-homecare-card:hover,.d-homecare-card:focus-visible,.d-homecare-card:active { transform:none; } }
   </style>
 </head>
 <body>
@@ -793,6 +859,7 @@
         <li><a href="/"><span class="menu-link-arrow"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="menu-link-text">Home</span></a></li>
         <li><a href="/book-your-visit/"><span class="menu-link-arrow"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="menu-link-text">Service</span></a></li>
         <li><a href="/explore-experiences/"><span class="menu-link-arrow"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="menu-link-text">Gallery</span></a></li>
+              <li><a href="/homecare/"><span class="menu-link-arrow"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="menu-link-text">Homecare</span></a></li>
       </ul>
       <div class="menu-divider"></div>
       <div class="menu-socials">
@@ -834,17 +901,21 @@
     <div class="bm-scrim" data-bm-close></div>
     <div class="bm-panel" data-no-wheel>
       <div class="bm-head">
-        <span class="bm-title" id="bmTitle">Book Your Appointment</span>
-        <div class="bm-head-actions">
-          <a class="bm-newtab" id="bmNewTab" href="https://uniquetouchk1do.setmore.com/uniquetouchbeautysalon" target="_blank" rel="noopener">Open in new tab ↗</a>
-          <button class="bm-close" data-bm-close aria-label="Close booking">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
-        </div>
+        <span class="bm-title" id="bmTitle">Book Your Service</span>
+        <button class="bm-close" data-bm-close aria-label="Close booking">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
       <div class="bm-frame-wrap">
-        <div class="bm-loading" id="bmLoading">Opening booking…</div>
+        <div class="bm-loading is-hidden" id="bmLoading">Opening booking…</div>
         <iframe id="bmFrame" title="Setmore booking" allow="payment"></iframe>
+        <div class="bm-success" id="bmSuccess" role="status" aria-live="polite">
+          <div class="bm-success-mark">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 12 10 18 20 6"/></svg>
+          </div>
+          <div class="bm-success-title">Your moment is booked.</div>
+          <div class="bm-success-body">A confirmation is on its way to your inbox. We can't wait to welcome you.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -856,6 +927,16 @@
      Ported from folio.md to vanilla JS + GSAP, Unique Touch design.
      ════════════════════════════════════════════════════════════════ */
   const BOOKING_URL = 'https://uniquetouchk1do.setmore.com/uniquetouchbeautysalon';
+  const BOOKING_STAFF = '83f2a8ea-c68d-4855-a96b-f9c6ca993de0';
+  function bookingUrlFor(treatment) {
+    if (!treatment?.setmoreId) return BOOKING_URL;
+    return BOOKING_URL
+      + '?step=additional-products'
+      + '&products=' + encodeURIComponent(treatment.setmoreId)
+      + '&type=service'
+      + '&staff=' + BOOKING_STAFF
+      + '&staffSelected=false';
+  }
 
   // ── Category data (reused + enriched from existing site) ──
   const CATS = [
@@ -872,8 +953,8 @@
         'Time dedicated entirely to your wellbeing.'
       ],
       treatments: [
-        { name: 'Full Body Relax Massage', dur: '30 min', price: 'XCG 85.60', maint: 'Monthly', best: 'Everyday tension & stress' },
-        { name: 'A Unique Beach Massage',  dur: '45 min', price: 'XCG 200.00', maint: 'A special treat', best: 'A moment under the open sky' }
+        { name: 'Full Body Relax Massage', dur: '30 min', price: 'XCG 95.60', maint: 'Monthly', best: 'Everyday tension & stress', setmoreId: 's764e9a34e43ff8d4b7e4d4450db1ddb89c5122ae' },
+        { name: 'A Unique Beach Massage',  dur: '45 min', price: 'XCG 200.00', maint: 'A special treat', best: 'A moment under the open sky', setmoreId: 's32f5e1715df5d6aa8890e698c971b8e392be512c' }
       ],
       favs: ['Tension that finally lets go', 'Calm that lingers for days', 'A reset for body and mind', 'Time that is purely yours'],
       review: { text: 'Gil is the best, her professionalism, charisma and attention to your body!!! best experience Ever!!', name: 'Tisainy Girigori Reina' },
@@ -896,9 +977,9 @@
         'Tailored treatments for a complexion that feels refreshed and radiant.'
       ],
       treatments: [
-        { name: 'Facial',           dur: '60 min', price: 'XCG 80.60',  maint: 'Every 4–6 weeks', best: 'A glow-restoring deep cleanse' },
-        { name: 'Vajacial',         dur: '90 min', price: 'XCG 115.60', maint: 'Every 4 weeks',   best: 'Intimate, expert, discreet care' },
-        { name: 'Deluxe Beard Spa', dur: '60 min', price: 'XCG 50.00',  maint: 'Monthly',         best: 'The modern gentleman' }
+        { name: 'Facial',           dur: '60 min', price: 'XCG 85.60',  maint: 'Every 4–6 weeks', best: 'A glow-restoring deep cleanse', setmoreId: 's6acb3d466121004c353feda0d33fed2be0337dda' },
+        { name: 'Vajacial',         dur: '90 min', price: 'XCG 115.60', maint: 'Every 4 weeks',   best: 'Intimate, expert, discreet care', setmoreId: '33a6a12f-523a-45bc-8bdf-62d879f25e25' },
+        { name: 'Deluxe Beard Spa', dur: '60 min', price: 'XCG 50.00',  maint: 'Monthly',         best: 'The modern gentleman', setmoreId: '8fbcc6da-00cb-4175-b5ff-825c0c7c0841' }
       ],
       favs: ['Skin that glows from within', 'A calmer, clearer complexion', 'Care tailored to your skin', 'A ritual that feels like rest'],
       review: { text: 'A personalized session to my skincare needs. A very great and relaxing experience!', name: 'Viomar Lindo' },
@@ -921,10 +1002,10 @@
         'Precision waxing designed around your comfort.'
       ],
       treatments: [
-        { name: 'Hollywood',    dur: '45 min', price: 'XCG 65.60', maint: 'Every 4 weeks',   best: 'Complete, lasting smoothness' },
-        { name: 'Brazilian',    dur: '45 min', price: 'XCG 60.60', maint: 'Every 4 weeks',   best: 'Clean and confident' },
-        { name: 'Eyebrows Wax', dur: '15 min', price: 'XCG 15.60', maint: 'Every 2–3 weeks', best: 'Perfectly framed brows' },
-        { name: 'Full Leg',     dur: '90 min', price: 'XCG 60.60', maint: 'Every 4–6 weeks', best: 'Weeks of smoothness' }
+        { name: 'Hollywood',    dur: '45 min', price: 'XCG 65.60', maint: 'Every 4 weeks',   best: 'Complete, lasting smoothness', setmoreId: 's65c23f7fa34127d0a9326a1c2daf5d97d17cd264' },
+        { name: 'Brazilian',    dur: '45 min', price: 'XCG 60.60', maint: 'Every 4 weeks',   best: 'Clean and confident', setmoreId: 's4e8c1062c1a74ba227883156258e3343694db196' },
+        { name: 'Eyebrows Wax', dur: '15 min', price: 'XCG 15.60', maint: 'Every 2–3 weeks', best: 'Perfectly framed brows', setmoreId: 's558b00f1c338e163ee65635a06b8a8b0bf0e92ee' },
+        { name: 'Full Leg',     dur: '90 min', price: 'XCG 60.60', maint: 'Every 4–6 weeks', best: 'Weeks of smoothness', setmoreId: 's5a1e6a5b590348452e889d62df1d3d5309740df5' }
       ],
       favs: ['Smoothness that lasts for weeks', 'A quick, comfortable visit', 'Total privacy and care', 'Confidence you can feel'],
       review: { text: 'Prome biaha mi a bishita pa un waxing service anto mi ta super kontentu, mi a sintimi asina comfortable. Mita rekomenda 100%✨', name: 'Saphira K. Mercera' },
@@ -947,10 +1028,10 @@
         'Customized lashes designed to look natural, feel comfortable, and turn heads.'
       ],
       treatments: [
-        { name: 'Hybrid Lash Extensions', dur: '120 min', price: 'XCG 85.60', maint: 'Refill every 2–3 weeks', best: 'Natural-meets-glam' },
-        { name: 'Volume Lash Extensions', dur: '180 min', price: 'XCG 95.60', maint: 'Refill every 2–3 weeks', best: 'Full, dramatic lashes' },
-        { name: 'Refill — One by One',     dur: '90 min',  price: 'XCG 50.60', maint: 'Every 2–3 weeks',     best: 'Keeping your set full' },
-        { name: 'Refill — Volume',         dur: '150 min', price: 'XCG 70.60', maint: 'Every 2–3 weeks',     best: 'Maintaining your volume' }
+        { name: 'Hybrid Lash Extensions', dur: '120 min', price: 'XCG 85.60', maint: 'Refill every 2–3 weeks', best: 'Natural-meets-glam', setmoreId: 'dc8b769c-0de7-4bc9-ac21-847b1b0aecf6' },
+        { name: 'Volume Lash Extensions', dur: '180 min', price: 'XCG 95.60', maint: 'Refill every 2–3 weeks', best: 'Full, dramatic lashes', setmoreId: 's3e1f37b85629dc6cd499583c845abeca0c299f4e' },
+        { name: 'Refill — One by One',     dur: '90 min',  price: 'XCG 50.60', maint: 'Every 2–3 weeks',     best: 'Keeping your set full', setmoreId: 's94fd5750094c24ceb31aa1dc25ac83aa63d183a1' },
+        { name: 'Refill — Volume',         dur: '150 min', price: 'XCG 70.60', maint: 'Every 2–3 weeks',     best: 'Maintaining your volume', setmoreId: 's9ecf0f85cbf91fa422b065de2f2788463f8124bc' }
       ],
       favs: ['Effortless, mascara-free mornings', 'Eyes that look open and awake', 'A set shaped just for you', 'Compliments that keep coming'],
       review: { text: 'Good communication and an even better service ✨', name: 'Saphira K. Mercera' },
@@ -973,8 +1054,8 @@
         'A polished expression of your personal style.'
       ],
       treatments: [
-        { name: 'Manicure', dur: '60 min',  price: 'XCG 45.60', maint: 'Every 2–3 weeks', best: 'Polished, tidy hands' },
-        { name: 'Pedicure', dur: '120 min', price: 'XCG 55.60', maint: 'Every 3–4 weeks', best: 'Soft, cared-for feet · Coming Soon' }
+        { name: 'Manicure', dur: '60 min',  price: 'XCG 45.60', maint: 'Every 2–3 weeks', best: 'Polished, tidy hands', setmoreId: 'ce3103e8-e22c-4b84-9998-6e5d7658044c' },
+        { name: 'Pedicure', dur: '120 min', price: 'XCG 55.60', maint: 'Every 3–4 weeks', best: 'Soft, cared-for feet · Coming Soon', setmoreId: '667116b7-0d33-4dde-a571-09527ee4de9d' }
       ],
       favs: ['A flawless, lasting finish', 'Hands and feet that feel cared for', 'A calm moment to switch off', 'Details that feel put-together'],
       review: { text: 'Hopi bon servisio!!', name: 'Jhuvienca Hooi' },
@@ -997,7 +1078,7 @@
         'Makeup designed to enhance—not hide—what makes you beautiful.'
       ],
       treatments: [
-        { name: 'Makeup Application', dur: '60 min', price: 'XCG 85.00', maint: 'Per occasion', best: 'Special days, nights out & photos' }
+        { name: 'Makeup Application', dur: '60 min', price: 'XCG 85.00', maint: 'Per occasion', best: 'Special days, nights out & photos', setmoreId: '1bf8b9d1-122d-473d-a6b8-2101d1fc4ba6' }
       ],
       favs: ['A look that lasts the whole night', 'Makeup that photographs beautifully', 'A face that still feels entirely yours', 'Confidence the moment you look up'],
       review: { text: 'A finish that feels like you, only more radiant — flawless from the first touch-up to the last.' },
@@ -1046,12 +1127,14 @@
       const isMobile = window.innerWidth <= 767;
       const panelW = isMobile ? Math.min(360, window.innerWidth - 32) : 360;
       menuPanel.style.left = isMobile ? ((window.innerWidth - panelW) / 2) + 'px' : r.left + 'px';
-      menuPanel.style.top = (r.bottom + 8) + 'px';
+      const panelTop=r.bottom+8;
+      const targetH=Math.max(40,Math.min(304,innerHeight-panelTop-16));
+      menuPanel.style.top = panelTop + 'px';
       menuPanel.style.transition = 'width 0.32s cubic-bezier(0.65,0,0.35,1)';
       menuPanel.style.width = panelW + 'px';
       setTimeout(() => {
         menuPanel.style.transition = 'height 0.36s cubic-bezier(0.65,0,0.35,1)';
-        menuPanel.style.height = '256px';
+        menuPanel.style.height = targetH + 'px';
         setTimeout(() => {
           menuPanel.classList.add('links-visible');
           if (menuReturnFocus) {
@@ -1059,7 +1142,7 @@
             if (first) first.focus({ preventScroll: true });
           }
         }, 120);
-        setTimeout(() => { menuPanel.style.height = 'auto'; }, 360);
+        setTimeout(() => { if(targetH>=304)menuPanel.style.height='auto';menuPanel.classList.add('height-settled'); }, 360);
       }, 300);
     }
     function closeMenu() {
@@ -1067,7 +1150,7 @@
       if (menuReturnFocus && menuPanel.contains(document.activeElement)) menuReturnFocus.focus({ preventScroll: true });
       menuReturnFocus = null;
       menuBtn.classList.remove('is-open'); menuBtn.setAttribute('aria-expanded', 'false');
-      menuBackdrop.classList.remove('is-open'); menuPanel.classList.remove('links-visible');
+      menuBackdrop.classList.remove('is-open'); menuPanel.classList.remove('links-visible','height-settled');
       setTimeout(() => {
         const h = menuPanel.getBoundingClientRect().height;
         menuPanel.style.height = h + 'px'; menuPanel.getBoundingClientRect();
@@ -1430,6 +1513,55 @@
   let sourceImgRect = null, sourceTitleRect = null, hiddenIdx = null, currentTreatment = 0;
   const dImageInner = { x: 0, y: 0, tx: 0, ty: 0 };
 
+  // Match the treatment's care goal to the existing catalogue.
+  const HOMECARE_SUGGESTIONS = {
+    waxing: {
+      product:'waxcream',need:'aftercare',brand:'STARPIL',name:'Starsoft Acid Cream',size:'200 ml',image:'starpil-cream.png',pixels:[1200,1200,263,327,937,963],
+      goal:'Care after your wax',copy:'Explore a cream format for your post-wax routine. Your beautician can help you choose.'
+    },
+    cleansing: {
+      product:'cleanser',need:'cleanse',brand:'KLAPP',name:'Triple Action Cleansing Gel',size:'200 ml',image:'klapp-cleanser.png',pixels:[800,800,320,44,476,756],
+      goal:'Your daily cleansing step',copy:'Explore daily cleansing with your beautician and find the format that suits your skin.'
+    }
+  };
+  let homecareObserver = null;
+  function homecareMatch(cat,ti){
+    if(cat.slug==='waxing')return HOMECARE_SUGGESTIONS.waxing;
+    if(cat.slug==='facial'&&cat.treatments[ti].name==='Facial')return HOMECARE_SUGGESTIONS.cleansing;
+    return null;
+  }
+  function renderHomecareSuggestion(cat,ti){
+    const host=detailEl.querySelector('#dHomecare'),item=homecareMatch(cat,ti);
+    if(host&&item&&host.dataset.product===item.product&&!host.hidden)return;
+    if(homecareObserver){homecareObserver.disconnect();homecareObserver=null;}
+    if(!host)return;
+    if(!item){host.hidden=true;host.replaceChildren();delete host.dataset.product;return;}
+    const [w,h,x,y,x2,y2]=item.pixels,bw=x2-x,bh=y2-y;
+    const photo=`<span class="d-homecare-crop" style="aspect-ratio:${bw}/${bh};--homecare-ratio:${bw/bh}"><img src="/homecare/assets/${item.image}" alt="" loading="lazy" decoding="async" style="width:${w/bw*100}%;height:${h/bh*100}%;left:${-x/bw*100}%;top:${-y/bh*100}%"></span>`;
+    const href=`/homecare/?view=detail&need=${item.need}&product=${item.product}`;
+    host.hidden=false;host.dataset.product=item.product;
+    host.innerHTML=`<h4 class="d-section-label">Your care, continued.</h4>
+      <a class="d-homecare-card" id="dHomecareLink" href="${href}" aria-label="Explore ${item.name}: ${item.goal.toLowerCase()}">
+        <span class="d-homecare-visual" aria-hidden="true">${photo}</span>
+        <span class="d-homecare-copy">
+          <span class="d-homecare-brand">${item.brand}<span>${item.size}</span></span>
+          <strong class="d-homecare-name">${item.name}</strong>
+          <span class="d-homecare-goal">${item.goal}</span>
+          <span class="d-homecare-description">${item.copy}</span>
+          <span class="btn-ghost d-homecare-cta" aria-hidden="true"><span class="btn-arrow">${ARROW}</span><span class="btn-label">Explore this care</span></span>
+        </span>
+      </a>`;
+    const card=host.querySelector('.d-homecare-card');
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    gsap.set(card,{opacity:0,y:24,filter:'blur(8px)'});
+    homecareObserver=new IntersectionObserver(entries=>{
+      if(!entries.some(e=>e.isIntersecting))return;
+      gsap.to(card,{opacity:1,y:0,filter:'blur(0px)',duration:.9,ease:'power4.out'});
+      homecareObserver.disconnect();homecareObserver=null;
+    },{root:detailEl.querySelector('.detail-content'),threshold:.18});
+    homecareObserver.observe(card);
+  }
+
   function priceVal(p) { return p.replace('XCG ', ''); }
 
   function buildDetail(catIdx) {
@@ -1490,8 +1622,10 @@
          <div class="d-booking" data-detail-reveal>
            <h4>Your Moment Awaits</h4>
            <p><span style="display:block">You've found the treatment that's right for you.</span><span style="display:block">Now choose a time that works for your schedule and we'll take care of the rest.</span></p>
-           <button class="btn-gold" id="dBook"><span class="btn-arrow">${ARROW}</span><span class="btn-label"><span class="word-swap"><span class="word-swap-mono">Reserve</span><span class="word-swap-cinzel">Reserve</span></span> My Appointment</span></button>
+           <div class="d-book-anchor" id="dBookAnchor"><button class="btn-gold" id="dBook"><span class="btn-arrow">${ARROW}</span><span class="btn-label"><span class="word-swap"><span class="word-swap-mono">Reserve</span><span class="word-swap-cinzel">Reserve</span></span> My Appointment</span></button></div>
          </div>
+
+         <div class="d-homecare" id="dHomecare" data-detail-reveal hidden></div>
 
          <div class="detail-image-frame">
            <div class="detail-image" id="dImage">
@@ -1503,9 +1637,12 @@
              <span class="btn-label">Back to services</span>
            </button>
          </div>
-       </div>`;
+       </div>
+       <div class="d-booking-dock" id="dBookingDock" data-detail-reveal></div>`;
 
     currentTreatment = 0;
+
+    renderHomecareSuggestion(cat,0);
 
     // scroll progress bar
     const progressBar = document.getElementById('scroll-progress');
@@ -1545,8 +1682,9 @@
     });
     // booking
     const dBook = detailEl.querySelector('#dBook');
+    syncBookingPlacement();
     attachBtnSwap(dBook);
-    dBook.addEventListener('click', () => openBooking(cat.name));
+    dBook.addEventListener('click', () => openBooking(cat.name, cat.treatments[currentTreatment]));
     // close handlers
     detailEl.querySelectorAll('[data-detail-close]').forEach(b => b.addEventListener('click', closeDetail));
     detailEl.querySelector('[data-detail-bg]').addEventListener('click', closeDetail);
@@ -1562,9 +1700,18 @@
     }
   }
 
+  function syncBookingPlacement() {
+    const button = detailEl.querySelector('#dBook');
+    if (!button) return;
+    const host = detailEl.querySelector(innerWidth < 768 ? '#dBookingDock' : '#dBookAnchor');
+    if (button.parentElement !== host) host.append(button);
+  }
+  window.addEventListener('resize', syncBookingPlacement);
+
   function selectTreatment(catIdx, ti) {
     if (ti === currentTreatment) return;
     currentTreatment = ti;
+    renderHomecareSuggestion(CATS[catIdx],ti);
     const t = CATS[catIdx].treatments[ti];
     detailEl.querySelectorAll('.d-pill').forEach(p => p.classList.toggle('is-active', parseInt(p.dataset.ti, 10) === ti));
     const cells = [
@@ -1671,6 +1818,7 @@
   function closeDetail() {
     if (phase === 'closing' || phase === 'idle') return;
     phase = 'closing';
+    if(homecareObserver){homecareObserver.disconnect();homecareObserver=null;}
     const root = detailEl;
     const reveal = root.querySelectorAll('[data-detail-reveal]');
     gsap.to(reveal, { y: 14, opacity: 0, filter: 'blur(6px)', duration: 0.35, ease: 'power3.in', stagger: 0.03 });
@@ -1725,16 +1873,19 @@
   const bookingModal = document.getElementById('bookingModal');
   const bmFrame = document.getElementById('bmFrame');
   const bmLoading = document.getElementById('bmLoading');
+  const bmSuccess = document.getElementById('bmSuccess');
   const bmTitle = document.getElementById('bmTitle');
   let bookingOpen = false;
 
-  bmFrame.addEventListener('load', () => { if (bmFrame.src) bmLoading.style.opacity = '0'; });
+  bmFrame.addEventListener('load', () => { if (bmFrame.src) bmLoading.classList.add('is-hidden'); });
 
-  function openBooking(catName) {
+  function openBooking(catName, treatment) {
     bookingOpen = true;
-    bmTitle.textContent = catName ? 'Book · ' + catName : 'Book Your Appointment';
-    bmLoading.style.opacity = '1';
-    bmFrame.src = BOOKING_URL;
+    const label = treatment?.name || catName;
+    bmTitle.textContent = label || 'Book Your Service';
+    bmLoading.classList.remove('is-hidden');
+    bmSuccess.classList.remove('is-active');
+    bmFrame.src = bookingUrlFor(treatment);
     bookingModal.classList.add('is-active');
     document.body.style.overflow = 'hidden';
     const scrim = bookingModal.querySelector('.bm-scrim');
@@ -1758,6 +1909,26 @@
     });
   }
   bookingModal.querySelectorAll('[data-bm-close]').forEach(b => b.addEventListener('click', closeBooking));
+
+  /* Listen for Setmore's booking-complete postMessage so we can show our own
+     confirmation state over the iframe. We can't read the iframe's DOM across
+     origins; Setmore's own confirmation screen renders inside the iframe too,
+     and this overlay sits above it with a warmer, on-brand message. The event
+     name Setmore emits isn't publicly documented, so we match any payload that
+     mentions booked/confirmed/appointment/success. If Setmore never emits it,
+     nothing visible changes — their own "thank you" screen still shows. */
+  window.addEventListener('message', (event) => {
+    if (!bookingOpen) return;
+    try {
+      const host = new URL(event.origin).hostname;
+      if (!host.endsWith('setmore.com')) return;
+    } catch { return; }
+    const raw = typeof event.data === 'string' ? event.data : JSON.stringify(event.data ?? '');
+    if (!/booked|confirmed|appointment|success|thank/i.test(raw)) return;
+    if (bmSuccess.classList.contains('is-active')) return;
+    bmSuccess.classList.add('is-active');
+    setTimeout(() => { if (bookingOpen) closeBooking(); }, 4800);
+  });
 
   // global Esc precedence: booking → detail → menu
   document.addEventListener('keydown', (e) => {

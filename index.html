@@ -3370,7 +3370,8 @@
           <span class="menu-link-text">Gallery</span>
         </a>
       </li>
-    </ul>
+            <li><a href="/homecare/"><span class="menu-link-arrow"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="menu-link-text">Homecare</span></a></li>
+      </ul>
 
     <!-- Divider -->
     <div class="menu-divider"></div>
@@ -3934,6 +3935,11 @@ let reviewsRevealActive = false;
 // locked position on every tick while its reveal/handoff beat is
 // mid-autoplay.
 let heroHandoffActive = false;
+// True while the hero's own auto-complete glide (see initServicesReveal()'s
+// heroGlideTick) is carrying scroll to K or back to 0. Not part of the nav
+// gate — the glide is a real, one-directional scroll, so the nav should react
+// to it normally — only of scrollBeatLocked() below.
+let heroGlideActive = false;
 
 // True while any of the pinned step machines is holding scroll for an
 // autoplay beat. Both flags above already exist for the nav's own "stay out
@@ -3943,7 +3949,7 @@ let heroHandoffActive = false;
 // synchronous remeasure of every pin — from landing in the middle of a beat
 // that is actively clamping window.scrollY to a fixed point.
 function scrollBeatLocked() {
-  return !!(heroHandoffActive || reviewsRevealActive);
+  return !!(heroHandoffActive || reviewsRevealActive || heroGlideActive);
 }
 
 let navShown = true; // buttons start visible
@@ -4238,7 +4244,7 @@ const categories = [
     img:  'brand_assets/massage-card.webp',
     desc: 'Relax, restore, and feel {yourself}.',
     services: [
-      { name: 'Full Body Relax Massage', price: 'XCG 85.60',  dur: '30 min' },
+      { name: 'Full Body Relax Massage', price: 'XCG 95.60',  dur: '30 min' },
       { name: 'A Unique Beach Massage',  price: 'XCG 200.00', dur: '45 min' },
     ]
   },
@@ -4259,7 +4265,7 @@ const categories = [
     img:  'brand_assets/facial-service.webp',
     desc: 'Skin that {glows} from within.',
     services: [
-      { name: 'Facial',          price: 'XCG 80.60',  dur: '60 min' },
+      { name: 'Facial',          price: 'XCG 85.60',  dur: '60 min' },
       { name: 'Vajacial',        price: 'XCG 115.60', dur: '90 min' },
       { name: 'Deluxe Beard Spa',price: 'XCG 50.00',  dur: '60 min' },
     ]
@@ -5399,7 +5405,12 @@ document.addEventListener("DOMContentLoaded", () => {
         // right). 0.3s still smooths out frame-to-frame jitter in raw
         // touch-scroll deltas — true 1:1 tracking (scrub:true/0) would
         // transmit that jitter straight into the animation instead.
-        scrub: ScrollTrigger.isTouch === 1 ? 0.3 : 1.2,
+        //
+        // Desktop was 1.2s; halved once the open started finishing itself
+        // (see heroGlideTick in initServicesReveal()) — on top of a glide
+        // that already paces the scroll, 1.2s of extra trail read as the
+        // first scroll "doing nothing".
+        scrub: ScrollTrigger.isTouch === 1 ? 0.3 : 0.6,
         // NOTE: a `snap` config (snapTo [0, K]) was tried here to auto-
         // complete/revert a partial scroll gesture, but removed — it races
         // GSAP's own internal scroll-end detection against #services' own
@@ -5562,9 +5573,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // 0–10%: vm-mask + vm-ring fade in (seamless takeover from badge), badge media fades out.
     // Reduced motion: the mask is already full-screen (see initPos()), so the
     // video dissolves in over the span the growing circle takes to cover the
-    // screen instead — ~50% by 0.38K, done as the vignette starts at 0.75K.
+    // screen instead — ~50% by 0.40K, done as the vignette starts at 0.80K.
     .to(vmMask, RM
-      ? { opacity: 1, ease: 'power2.inOut', duration: 0.75 * K }
+      ? { opacity: 1, ease: 'power2.inOut', duration: 0.80 * K }
       : { opacity: 1, ease: 'none', duration: 0.10 * K }, 0)
     .to(vmRing,  { opacity: 1, ease: 'none', duration: 0.10 * K }, 0)
     .to(vbMedia, { opacity: 0, ease: 'none', duration: 0.10 * K }, 0)
@@ -5583,15 +5594,15 @@ document.addEventListener("DOMContentLoaded", () => {
     // (identical to the 80px desktop value at ≥800px tall).
     .to(heroCard, rmVars({ y: () => -Math.min(80, window.innerHeight * 0.10), opacity: 0, ease: 'power2.in', duration: 0.12 * K }), 0.10 * K)
 
-    // 6–80%: stage darkens behind the growing circle — everything outside the
+    // 6–90%: stage darkens behind the growing circle — everything outside the
     // video dims toward black as it opens, instead of the plain crossfade.
     // Stretched to land close to the circle-expand's own finish (below)
     // rather than finishing early and sitting inert while the expand
     // continues — merging the two so nothing looks like it's still
     // catching up once the circle itself looks done.
-    .to(vrDarken, { opacity: 1, ease: 'power2.out', duration: 0.74 * K }, 0.06 * K)
+    .to(vrDarken, { opacity: 1, ease: 'power2.out', duration: 0.84 * K }, 0.06 * K)
 
-    // SINGLE PHASE — 0–85%: circle expands directly from the badge's resting
+    // SINGLE PHASE — 0–94%: circle expands directly from the badge's resting
     // position to fullscreen. No travel-to-center step — it grows in place,
     // eased throughout (power2.inOut: gentle start, gentle settle). Driven by
     // one proxy value that sets vmMask's scale and vmWrap's counter-scale
@@ -5604,10 +5615,16 @@ document.addEventListener("DOMContentLoaded", () => {
     // finishing early and leaving a dead gap before anything else happens —
     // that gap read as an "abrupt stop" once the expand itself looked done.
     // A no-op under reduced motion: initPos() already put maskProxy.s at 1.
+    //
+    // Now 0–94% on sine.inOut (was 0–85% on power2.inOut). power2.inOut is a
+    // cubic: 20% of the way in, the circle had covered ~5% of its growth, so
+    // a first scroll looked like it did nothing, and the last 15% of the
+    // distance moved nothing but the vignette. sine.inOut is visibly under
+    // way within the first few percent and still lands soft.
     .to(maskProxy, {
       s: 1,
-      ease: 'power2.inOut',
-      duration: 0.85 * K,
+      ease: 'sine.inOut',
+      duration: 0.94 * K,
       onUpdate() {
         gsap.set(vmMask, { scale: maskProxy.s });
         gsap.set(vmWrap, { scale: 1 / maskProxy.s });
@@ -5617,15 +5634,15 @@ document.addEventListener("DOMContentLoaded", () => {
     // update below for layout consistency, but nothing renders.
     .to(vmRing, rmVars({
       scale: () => (coverageRadius() * 2) / 132,
-      ease: 'power2.inOut',
-      duration: 0.85 * K,
+      ease: 'sine.inOut',
+      duration: 0.94 * K,
     }), 0)
 
-    // 60–85%: video scale settles as the circle nears fullscreen
-    .to(vmVideo, rmVars({ scale: 1, ease: 'power2.out', duration: 0.25 * K }), 0.60 * K)
+    // 66–94%: video scale settles as the circle nears fullscreen
+    .to(vmVideo, rmVars({ scale: 1, ease: 'power2.out', duration: 0.28 * K }), 0.66 * K)
 
-    // 75–90%: vignette fades in as the circle finishes
-    .to(vmVignette, { opacity: 1, ease: 'power2.out', duration: 0.15 * K }, 0.75 * K)
+    // 80–97%: vignette fades in as the circle finishes
+    .to(vmVignette, { opacity: 1, ease: 'power2.out', duration: 0.17 * K }, 0.80 * K)
 
     // 75–80%: mute button pops in alongside the vignette/scrim starting up,
     // finishing well BEFORE the circle's own geometric completion at 85%
@@ -8779,6 +8796,7 @@ var _svcDarkenTween = null;
 var _svcSettleTimer = null;
 var _svcScrollEndHandler = null;
 var _svcUserInputHandler = null; // real-input gesture detector for Phase 2's hold
+var _svcGlideTeardown = null;    // unbinds the Phase 1 auto-complete glide's listeners + ticker
 function initServicesReveal() {
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
   if (_svcRevealST) { _svcRevealST.kill(); _svcRevealST = null; }
@@ -8887,7 +8905,10 @@ function initServicesReveal() {
       // the section" (confirmed live). onComplete here fires automatically
       // regardless of further scroll input, so it always lands together
       // with the cards, not after them.
-      onComplete: () => { if (typeof window.playServicesCTA === 'function') window.playServicesCTA(); },
+      onComplete: () => {
+        revealDoneAt = performance.now(); // see the reveal-held branch in onUpdate
+        if (typeof window.playServicesCTA === 'function') window.playServicesCTA();
+      },
     }),
     0
   );
@@ -9084,6 +9105,21 @@ function initServicesReveal() {
   // hold off triggerReveal()) and so a reverse gesture mid-settle can kill
   // it explicitly, handing uncontested control back to heroTL's live scrub.
   let _heroSettleTween = null;
+  // Set when a genuine second gesture clears the hold's forward threshold
+  // while that settle tween is still playing. The reveal can't start yet
+  // (it would race the tween), but throwing the gesture away made the
+  // visitor scroll a third time for no visible reason — so it's remembered
+  // and fired from the tween's own onComplete.
+  let _revealQueued = false;
+  // When #services last finished arriving (or was last returned to from
+  // #reviews). The handoff to #reviews only starts for a gesture that began
+  // after this — see the reveal-held branch in onUpdate.
+  let revealDoneAt = 0;
+  let heldLastTickAt = 0;
+  // Set while #services is warping out on the way back UP to the hero —
+  // see leaveServicesToHero().
+  let _closeToHeroQueued = false;
+  const HELD_TICK_GAP_MS = 400; // well clear of a dropped-frame hitch mid-coast
   // Per-tick reverse-accumulator state, shared across every held branch.
   let prevRaw = null;
   let reverseAccum = 0;
@@ -9132,9 +9168,44 @@ function initServicesReveal() {
   // gesture", which is the distinction Phase 2's hold is trying to draw.
   let newGestureSinceHold = false;
   let lastUserInputAt = 0;
-  function noteUserInput() {
-    var now = Date.now();
-    if (now - lastUserInputAt > HOLD_GESTURE_GAP_MS) newGestureSinceHold = true;
+  // When the most recent distinct gesture began — read by the reveal-held
+  // branch in onUpdate, which only hands off to #reviews for a gesture that
+  // started AFTER #services finished arriving (see revealDoneAt).
+  let lastGestureStartAt = 0;
+  // A trackpad keeps emitting wheel events for a second or more after the
+  // fingers lift, with no gap anywhere near HOLD_GESTURE_GAP_MS — so a second
+  // swipe made while the first is still coasting never registered as new and
+  // was swallowed whole. Coasting only ever decays; a clear rise in |deltaY|
+  // after it has fallen to under half its peak is a fresh push.
+  let wheelPeak = 0, wheelMin = 0, wheelDecaying = false, wheelSign = 0;
+  function noteNewGesture(now) {
+    newGestureSinceHold = true;
+    lastGestureStartAt = now;
+  }
+  function noteUserInput(e) {
+    // The event's own timestamp, not the time this handler happened to run:
+    // a busy main thread (the reveal's first blurred frames) delivers queued
+    // wheel events late and in a clump, and a clock read here saw that as a
+    // 120ms+ pause — i.e. a "new gesture" that was really the same coast.
+    var now = (e && e.timeStamp) || performance.now();
+    var gap = now - lastUserInputAt > HOLD_GESTURE_GAP_MS;
+    if (gap) noteNewGesture(now);
+    if (e && e.type === 'wheel') {
+      var a = Math.abs(e.deltaY);
+      // Turning around mid-coast is as deliberate as a gesture gets.
+      var sign = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : wheelSign;
+      if (!gap && wheelSign && sign !== wheelSign) { noteNewGesture(now); gap = true; }
+      wheelSign = sign;
+      if (gap) {
+        wheelPeak = a; wheelMin = a; wheelDecaying = false;
+      } else if (wheelDecaying && a > wheelMin * 2 + 6) {
+        noteNewGesture(now);
+        wheelPeak = a; wheelMin = a; wheelDecaying = false;
+      } else {
+        if (a > wheelPeak) wheelPeak = a;
+        if (a < wheelPeak * 0.5) { wheelDecaying = true; if (a < wheelMin || wheelMin >= wheelPeak * 0.5) wheelMin = a; }
+      }
+    }
     lastUserInputAt = now;
   }
   // Re-bound on every rebuild — see _svcScrollEndHandler's own teardown above
@@ -9148,6 +9219,145 @@ function initServicesReveal() {
   window.addEventListener('wheel', _svcUserInputHandler, { passive: true });
   window.addEventListener('touchstart', _svcUserInputHandler, { passive: true });
   window.addEventListener('keydown', _svcUserInputHandler, { passive: true });
+
+  // ── Phase 1 auto-complete ("the glide") ────────────────────────────────
+  // heroTL is a plain scrub, so a small scroll used to leave the video
+  // resting half-open — an in-between state where the next scroll's job
+  // wasn't obvious. Now any gesture inside Phase 1 is carried through: a
+  // downward one all the way to K (where enterHeroHold() takes over exactly
+  // as before), an upward one all the way back to 0.
+  //
+  // It moves SCROLL, not heroTL. #hero is pinned for this whole range, so
+  // the only thing a scroll change can show is heroTL's own scrub — which
+  // stays the single writer of every property it owns.
+  //
+  // It is a speed FLOOR, not a tween to a target: each frame it only tops
+  // scroll up to a minimum pace in the gesture's direction. A swipe faster
+  // than the floor passes through untouched; its coast is caught as it
+  // slows. A tween would have had to pull scroll backward against a fast
+  // swipe to stay on its own curve. This is also why it can't recreate the
+  // fight the removed `snap` config had with the hold's clamp (see heroTL's
+  // own NOTE) — it stops the instant _heroHoldStep leaves 0.
+  const GLIDE_MIN_PX   = 24;   // a downward nudge smaller than this settles back to 0 instead
+  const GLIDE_IDLE_MS  = 160;  // quiet time before a stalled in-between position is resolved
+  const GLIDE_OPEN_S   = 1.0;  // seconds for the floor to cover the whole of Phase 1
+  const GLIDE_RAMP_S   = 0.25; // seconds to ease up to that pace from a standstill
+  let glideDir = 0;            // +1 toward K, -1 toward 0, 0 off
+  let glideY = 0;              // last position the glide saw or wrote
+  let glideStartedAt = 0;
+  let p1LastY = null, p1Dir = 0;
+  let touchDown = false;
+  let glideIdleTimer = null;
+
+  function glideBounds() {
+    var hst = window._heroRevealST;
+    if (!hst || !_svcRevealST) return null;
+    return { top: hst.start, k: _svcRevealST.start };
+  }
+  function glideEligible(b) {
+    if (!b || _svcStep !== 0 || _heroHoldStep !== 0 || committed) return false;
+    if (ScrollTrigger.isRefreshing || touchDown) return false;
+    if (document.body.style.overflow === 'hidden' || menuOpenScrollY !== null) return false;
+    var y = window.scrollY;
+    return y > b.top && y < b.k;
+  }
+  function stopGlide() {
+    glideDir = 0;
+    heroGlideActive = false;
+  }
+  function startGlide(dir) {
+    if (glideDir === dir) return;
+    glideDir = dir;
+    glideY = window.scrollY;
+    glideStartedAt = performance.now();
+    heroGlideActive = true;
+  }
+  function heroGlideTick(time, deltaMs) {
+    if (!glideDir) return;
+    var b = glideBounds();
+    if (!glideEligible(b)) { stopGlide(); return; }
+    var y = window.scrollY;
+    var span = b.k - b.top;
+    var ramp = Math.min(1, 0.15 + 0.85 * (performance.now() - glideStartedAt) / (GLIDE_RAMP_S * 1000));
+    var speed = (span / GLIDE_OPEN_S) * ramp; // px per second
+    // Closing eases into 0 so the badge settles rather than stops dead.
+    // Opening doesn't slow for K: the hold's own settle tween is its landing.
+    if (glideDir < 0) speed = Math.min(speed, Math.max(span * 0.12, (y - b.top) * 5));
+    var floorY = glideY + glideDir * speed * Math.min(deltaMs, 50) / 1000;
+    var next = glideDir > 0 ? Math.max(y, floorY) : Math.min(y, floorY);
+    // One pixel past K, so the hold's `raw >= self.start` check can't miss
+    // on a fractional scroll position.
+    next = Math.max(b.top, Math.min(b.k + 1, next));
+    glideY = next;
+    if (Math.abs(next - y) > 0.01) window._heroRevealST.scroll(next);
+    if (next <= b.top) stopGlide();
+  }
+  function resolvePhase1() {
+    var b = glideBounds();
+    if (glideDir || !glideEligible(b)) return;
+    startGlide(p1Dir > 0 && window.scrollY - b.top > GLIDE_MIN_PX ? 1 : -1);
+  }
+  function onPhase1Scroll() {
+    var y = window.scrollY;
+    if (p1LastY !== null && Math.abs(y - p1LastY) >= 1) p1Dir = y > p1LastY ? 1 : -1;
+    p1LastY = y;
+    if (glideDir) return;
+    var b = glideBounds();
+    if (!glideEligible(b)) return;
+    // A clear downward gesture is picked up straight away; so is any upward
+    // one. A sub-GLIDE_MIN_PX downward nudge waits for the idle timer, which
+    // settles it back to 0 — it can't be decided mid-gesture, the nudge may
+    // still be growing into a real scroll.
+    if (p1Dir < 0 || y - b.top > GLIDE_MIN_PX) { startGlide(p1Dir < 0 ? -1 : 1); return; }
+    clearTimeout(glideIdleTimer);
+    glideIdleTimer = setTimeout(resolvePhase1, GLIDE_IDLE_MS);
+  }
+  // The visitor pushing the other way wins, immediately. Read from the input
+  // itself, not from scroll position: a browser's own smooth-scroll for a
+  // wheel notch keeps writing its curve for a few frames and looks exactly
+  // like "scroll went backward" to a position check (which is what this
+  // first was — one notch opened a little, then closed again).
+  const GLIDE_UP_KEYS   = { ArrowUp: 1, PageUp: 1, Home: 1 };
+  const GLIDE_DOWN_KEYS = { ArrowDown: 1, PageDown: 1, End: 1 };
+  function onGlideOpposingInput(e) {
+    if (!glideDir) return;
+    var want = 0;
+    if (e.type === 'wheel') want = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0;
+    else if (GLIDE_UP_KEYS[e.key] || (e.key === ' ' && e.shiftKey)) want = -1;
+    else if (GLIDE_DOWN_KEYS[e.key] || e.key === ' ') want = 1;
+    if (!want || want === glideDir) return;
+    glideDir = 0;
+    p1Dir = want;
+    startGlide(want);
+  }
+  // A finger resting on the screen owns the scroll position — never push
+  // underneath it. Pick the gesture up the moment it lifts.
+  function onGlideTouchStart() { touchDown = true; stopGlide(); }
+  function onGlideTouchEnd(e) {
+    if (e.touches && e.touches.length) return;
+    touchDown = false;
+    clearTimeout(glideIdleTimer);
+    glideIdleTimer = setTimeout(resolvePhase1, 0);
+  }
+  if (_svcGlideTeardown) _svcGlideTeardown();
+  window.addEventListener('scroll', onPhase1Scroll, { passive: true });
+  window.addEventListener('touchstart', onGlideTouchStart, { passive: true });
+  window.addEventListener('touchend', onGlideTouchEnd, { passive: true });
+  window.addEventListener('touchcancel', onGlideTouchEnd, { passive: true });
+  window.addEventListener('wheel', onGlideOpposingInput, { passive: true });
+  window.addEventListener('keydown', onGlideOpposingInput, { passive: true });
+  gsap.ticker.add(heroGlideTick);
+  _svcGlideTeardown = function () {
+    window.removeEventListener('wheel', onGlideOpposingInput);
+    window.removeEventListener('keydown', onGlideOpposingInput);
+    window.removeEventListener('scroll', onPhase1Scroll);
+    window.removeEventListener('touchstart', onGlideTouchStart);
+    window.removeEventListener('touchend', onGlideTouchEnd);
+    window.removeEventListener('touchcancel', onGlideTouchEnd);
+    gsap.ticker.remove(heroGlideTick);
+    clearTimeout(glideIdleTimer);
+    heroGlideActive = false;
+  };
 
   // Phase 1 -> Phase 2 transition: engages the instant raw scroll reaches
   // #services' own `start` (K). heroTL's own scrub (up to 1.2s lag on
@@ -9165,6 +9375,13 @@ function initServicesReveal() {
   function enterHeroHold(raw) {
     _heroHoldStep = 1;
     lockY = raw;
+    stopGlide(); // the hold's clamp owns scroll from here
+    _revealQueued = false;
+    // The reverse that last LEFT the hold never got a forward tick to clear
+    // this (onUpdate doesn't run below `start`), so without a reset the very
+    // next tick here would read as "still reversing" and bounce straight
+    // back out.
+    reverseAccum = 0;
     // Fresh start for the hold's own forward-advance gate — momentum that
     // carried the user INTO the hold must not count toward carrying them
     // back OUT of it on the very next tick (see holdForwardAccum's comment).
@@ -9211,7 +9428,17 @@ function initServicesReveal() {
       // rare one-shot boundary this one is crossed on every forward scroll.
       _heroSettleTween = window._heroRevealST.animation.tweenTo(
         window.HERO_ORIG_VH / (window.HERO_ORIG_VH + window.LOCK_RESERVE_VH),
-        { duration: window.HERO_SETTLE_DUR, ease: 'none' }
+        {
+          duration: window.HERO_SETTLE_DUR, ease: 'none',
+          // A deliberate second scroll that arrived while this was still
+          // finishing is honoured now, not dropped (see _revealQueued).
+          onComplete: function () {
+            if (_revealQueued && _svcStep === 0 && _heroHoldStep === 1) {
+              _revealQueued = false;
+              triggerReveal(lockY);
+            }
+          },
+        }
       );
       window._heroRevealST.animation.getTweensOf(vrAudioBtn).forEach(function (t) { t.kill(); });
     }
@@ -9256,8 +9483,22 @@ function initServicesReveal() {
     if (_heroSettleTween && _heroSettleTween.isActive()) { _heroSettleTween.kill(); _heroSettleTween = null; }
     _heroHoldStep = 0;
     lockY = null;
+    _revealQueued = false;
     window._heroSequenceDone = false;
     heroHandoffActive = false; // genuinely free-scrolling again
+    // One upward gesture closes the video all the way, the mirror of one
+    // downward gesture opening it. Step scroll just under K first (invisible:
+    // #hero is pinned and heroTL is at K either way) so this pin's own
+    // `raw >= self.start` check can't re-enter the hold before the glide has
+    // moved, then let the glide carry it to 0.
+    // Not during a refresh: its measurement sweep can fire onLeaveBack with
+    // no real scroll behind it, and the next real tick re-enters the hold.
+    if (ScrollTrigger.isRefreshing) return;
+    var gb = glideBounds();
+    if (gb && window.scrollY >= gb.k) window._heroRevealST.scroll(gb.k - 1);
+    p1Dir = -1;
+    p1LastY = window.scrollY;
+    startGlide(-1);
     // Hand the CTA buttons' clickability back now that the video is
     // shrinking back down and they're genuinely visible again — see
     // enterHeroHold()'s own comment for why this was disabled.
@@ -9299,6 +9540,17 @@ function initServicesReveal() {
       if (typeof window._teardownReviewsReveal === 'function') window._teardownReviewsReveal();
       ScrollTrigger.sort();
       ScrollTrigger.refresh();
+      // Re-anchor the reveal-held lock to the regrown pin. lockY was taken
+      // against the committed layout, where this pin's `start` sat thousands
+      // of px away; measured live it could come back a few px ABOVE the real
+      // `start`, i.e. outside the pin — #services unpinned, nothing clamped,
+      // and the rest of the gesture scrolled it away up the page.
+      if (_svcStep === 1) {
+        lockY = Math.max(_svcRevealST.scroll(), _svcRevealST.start + 1);
+        if (Math.abs(_svcRevealST.scroll() - lockY) > SNAP_TOLERANCE) _svcRevealST.scroll(lockY);
+        prevRaw = lockY;
+        reverseAccum = 0;
+      }
     }
   }
 
@@ -9335,6 +9587,9 @@ function initServicesReveal() {
     // arithmetic for any realistic scroll position (confirmed live:
     // reversing a second time, from reveal-held back to idle, never fired).
     lockY = _svcRevealST.scroll();
+    // Back on #services — the gesture that brought us here must not also
+    // carry us forward again.
+    revealDoneAt = performance.now();
     released = false;
     heroHandoffActive = true; // still mid-lock, one beat back
     clearTimeout(_svcSettleTimer);
@@ -9427,6 +9682,24 @@ function initServicesReveal() {
     // together on its own way out of committed — see that function.
   }
 
+  // Scrolling up from #services goes straight back to the hero in one
+  // gesture, rather than stopping at the fullscreen-video hold on the way
+  // (that hold is a step of the way DOWN; on the way up it was one more
+  // scroll between the visitor and where they were heading). Two halves,
+  // in order: #services warps out first, still pinned and scroll-locked,
+  // THEN the video closes. Not together — the close moves scroll below this
+  // pin's `start`, which unpins #services, and its content would slide down
+  // the screen mid-fade.
+  function leaveServicesToHero() {
+    _closeToHeroQueued = true;
+    resetToIdle();
+  }
+  revealTL.eventCallback('onReverseComplete', function () {
+    if (!_closeToHeroQueued) return;
+    _closeToHeroQueued = false;
+    if (_svcStep === 0 && _heroHoldStep === 1) resetHeroHoldToExpand();
+  });
+
   function armSettleWatch() {
     clearTimeout(_svcSettleTimer);
     _svcSettleTimer = setTimeout(commitHandoff, SETTLE_MS);
@@ -9516,10 +9789,43 @@ function initServicesReveal() {
       // chain through whichever reset(s) apply for the step we're actually
       // leaving from, reusing the same functions the normal in-range reverse
       // path already uses.
-      onLeaveBack: () => {
-        if (_svcStep === 2 || committed) resetToRevealHeld();
-        if (_svcStep === 1) resetToIdle();
-        if (_svcStep === 0 && _heroHoldStep === 1) resetHeroHoldToExpand();
+      //
+      // It used to run every reset in one go — so an upward scroll from
+      // #reviews big enough to cross `start` (in practice most of them: the
+      // committed `end` sits only a few px past `start`) skipped #services
+      // entirely and landed on the hero. Now it undoes ONE beat and puts
+      // scroll back inside the pin, so #services always reappears and holds;
+      // leaving it for the hero takes a gesture of its own.
+      onLeaveBack: (self) => {
+        if (ScrollTrigger.isRefreshing) return;
+        if (_svcStep === 2 || committed) {
+          resetToRevealHeld();
+          lockY = self.start + 1;
+          self.scroll(lockY);
+          prevRaw = lockY;
+          reverseAccum = 0;
+          return;
+        }
+        if (_svcStep === 1) {
+          if (lastGestureStartAt > revealDoneAt && !handoffTL.isActive() && revealTL.progress() >= 1) {
+            // Pinned again first, so the warp-out plays in place.
+            lockY = self.start + 1;
+            self.scroll(lockY);
+            prevRaw = lockY;
+            leaveServicesToHero();
+          } else if (revealTL.progress() < 1) {
+            // Mid-reveal reverse: unchanged, all the way out.
+            resetToIdle();
+            if (_heroHoldStep === 1) resetHeroHoldToExpand();
+          } else {
+            lockY = self.start + 1;
+            self.scroll(lockY);
+            prevRaw = lockY;
+            reverseAccum = 0;
+          }
+          return;
+        }
+        if (_svcStep === 0 && _heroHoldStep === 1 && !_closeToHeroQueued) resetHeroHoldToExpand();
       },
       onUpdate: function (self) {
         // ScrollTrigger.refresh() fires onUpdate synthetically while it's
@@ -9614,10 +9920,18 @@ function initServicesReveal() {
           // flick could fire triggerReveal() while that tween is still mid-
           // flight, racing it for vmFadeOut/vrAudioBtn instead of letting the
           // merged expand+darken+mute-button beat finish first.
-          if (holdForwardAccum > PHASE2_ADVANCE_TOLERANCE &&
-              !(_heroSettleTween && _heroSettleTween.isActive())) {
-            triggerReveal(raw);
+          if (_closeToHeroQueued) {
+            // #services is still warping out on the way up to the hero —
+            // hold position until revealTL's onReverseComplete takes over.
+            if (Math.abs(raw - lockY) > SNAP_TOLERANCE) { self.scroll(lockY); prevRaw = lockY; }
             return;
+          }
+          if (holdForwardAccum > PHASE2_ADVANCE_TOLERANCE) {
+            if (!(_heroSettleTween && _heroSettleTween.isActive())) {
+              triggerReveal(raw);
+              return;
+            }
+            _revealQueued = true; // fired by the settle tween's onComplete
           }
           if (reverseAccum > REVERSE_ACCUM_TOLERANCE) {
             // A genuine reverse gesture interrupts the settle tween
@@ -9676,7 +9990,31 @@ function initServicesReveal() {
           // still alive. That's the "scroll up then back down and the
           // reveal doesn't show" case. Nothing can stop a reverse once it
           // has started, so waiting here cannot deadlock.
-          if (handoffTL.isActive()) return;
+          // Clamped while it closes: with scroll left free here, the coast
+          // of the same upward gesture slid on past this pin's `start`,
+          // unpinning #services mid-reappearance and leaving it adrift
+          // somewhere above the hold.
+          if (handoffTL.isActive()) {
+            if (Math.abs(raw - lockY) > SNAP_TOLERANCE) { self.scroll(lockY); prevRaw = lockY; }
+            reverseAccum = 0;
+            return;
+          }
+          // #services is the reward for the scroll that got here, so it has
+          // to actually land and stay. Any forward tick used to start the
+          // handoff, and a trackpad or touch fling easily outlives the 1.1s
+          // reveal — its leftover coast carried straight on into #reviews.
+          // Now only a gesture that BEGAN after the reveal finished counts.
+          // The tick-gap test is the fallback for scrolling that produces no
+          // wheel/touch/key event at all (a dragged scrollbar).
+          var _heldNow = performance.now();
+          var freshGesture = lastGestureStartAt > revealDoneAt ||
+            (heldLastTickAt > revealDoneAt && _heldNow - heldLastTickAt > HELD_TICK_GAP_MS);
+          heldLastTickAt = _heldNow;
+          if (raw > lockY + SNAP_TOLERANCE && !freshGesture) {
+            self.scroll(lockY);
+            prevRaw = lockY;
+            return;
+          }
           if (raw > lockY + SNAP_TOLERANCE) {
             _svcStep = 2;
             lockY = raw;
@@ -9708,7 +10046,15 @@ function initServicesReveal() {
               armSettleWatch();
             });
           } else if (reverseAccum > REVERSE_ACCUM_TOLERANCE) {
-            resetToIdle();
+            // Same rule on the way up: the gesture that brought #services
+            // back from #reviews must not also carry it away again, or it
+            // never visibly reappears.
+            if (freshGesture) {
+              leaveServicesToHero();
+            } else {
+              reverseAccum = 0;
+              if (Math.abs(raw - lockY) > SNAP_TOLERANCE) { self.scroll(lockY); prevRaw = lockY; }
+            }
           }
           return;
         }
