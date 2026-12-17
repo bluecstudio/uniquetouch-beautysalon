@@ -62,6 +62,8 @@ Secondary CTA:
 
 ## Unique Touch Brand Feel
 
+The confirmed descriptor is **Beauty & Wellness**. Use it in visible branding and page metadata. Existing booking and social URLs keep their current addresses.
+
 -- Warm, not loud
 - Confident, not flashy
 - Elegant, not overdesigned
@@ -298,11 +300,21 @@ Arrow-only pill at rest; pill stretches to engulf label on hover. Same gold colo
 ## Preloader
 
 - Full-screen `#0A0906` overlay, z-index 1000
-- Layout: `UNIQUE · (progress circle 80×80) · TOUCH` centered horizontally
-- "Beauty Salon" above TOUCH (Cinzel, ~34px, rgba(255,255,255,0.88))
-- Counter: GSAP 0→100%, simultaneously fills SVG `stroke-dasharray: 220.9`
-- Exit: 0.35s pause → secondary text fades → UNIQUE+TOUCH FLIP to hero positions → ellipse morphs to hero card → preloader fades
+- A compact centered name sits beneath a large butterfly, starting smaller than the hero and slowly resolving as the particles gather. Desktop uses `UNIQUE TOUCH` in a row; phones and every portrait viewport stack UNIQUE above TOUCH.
+- A single gold crystal butterfly uses the homecare sculpture's particle treatment (`butterfly-preloader.js` + the existing local Three.js module). A viewport-sized cloud curls inward. Its own render clock continuously flaps the wings, folding almost edge-on towards the viewer and spreading wide with a coordinated expansion/contraction. Actual wing depth is projected into the image, including in the canvas fallback.
+- `where every touch is truly unique.` reveals after the name, centered underneath at 50% white, then fades before the burst. Its real hero counterpart reveals again after the name lands.
+- `Beauty & Wellness` appears between the preloader name and that tagline, using the hero descriptor's Cinzel styling. Upper butterfly wings have pointed outer tips.
+- Two complete visible flap cycles precede the final opening and particle burst. One GSAP `power3.inOut` progress value disperses the crystals and expands the words into their measured hero positions. Portrait tablets spread the stacked words sideways before merging them into the hero's desktop row.
+- Readiness waits for the hero poster, a decodable reveal-video frame and fonts, with bounded waits. There is no percentage counter or ellipse.
+- Exit: the dark veil dissolves during the expansion; the real hero name takes over seamlessly when the words land. Beauty & Wellness/tagline, supporting copy, buttons, badge and navigation reveal afterward with `power3.out` / `power2.out` easing. Services pins are corrected before the veil opens, then remeasured after scroll unlock; the renderer is disposed.
+- Reduced motion uses a still butterfly and a short fade. A canvas renderer preserves the butterfly when WebGL is unavailable; an overall timeout prevents a stuck loader.
 - Hero starts `visibility:hidden; opacity:0`, revealed during preloader exit
+
+### Selected service and product pricing
+
+- Service detail groups the selected treatment name, duration, existing XCG price and appointment button in one panel. The whole group moves into the mobile booking dock; changing treatment updates its summary immediately and preserves the matching booking destination.
+- Product detail groups price, quantity and pickup CTA. Quantity is kept per product during browsing, and the preview dialog repeats the selected amount and total. The mobile dock reserves its measured height so detail content remains scrollable above it.
+- Product prices currently are **examples**, explicitly authorized for design review: cream 95, sheet mask 18, cleanser 65, Starsoft cream 48, emulsion 52 XCG. Each catalogue item has `priceXCG` and `priceIsExample`; keep the example labels until actual retail prices are confirmed. Reservations remain a preview.
 
 ---
 
@@ -310,6 +322,9 @@ Arrow-only pill at rest; pill stretches to engulf label on hover. Same gold colo
 
 There is no standalone `#video-reveal` element or fixed `300vh` spacer — the reveal is pinned directly on `#hero` itself, sized off `window.HERO_ORIG_VH` (currently `1.5`) plus the shared `window.LOCK_RESERVE_VH` (currently `10`) buffer that every downstream pinned section (`#services`, `#reviews`, `#courses`) also reads. GSAP ScrollTrigger pinned, `scrub` weighted for scroll lag (`ScrollTrigger.isTouch === 1 ? 0.3 : 0.6`).
 - **Two steps, one gesture each.** Any downward scroll past 24px opens the video fully by itself; any upward scroll closes it fully (the "glide" in `initServicesReveal()` — a minimum scroll speed, it moves scroll and never `heroTL`). The next *new* gesture reveals Services; Services then holds until a gesture that began after it landed. Check with `node scroll-feel.mjs <url> desktop|mobile`.
+- Mobile touches starting on service cards are owned by the carousel. Horizontal intent latches after 14px, with generous diagonal tolerance; vertical movement needs at least 44px and must clearly dominate before being forwarded to page scrolling. Once a drag is horizontal, vertical finger drift cannot leave the section. Empty carousel space keeps native vertical scrolling; pinch zoom and touch cancellation remain supported.
+- Courses and the reverse caption/Reviews reveals use `landingInput` and the transparent `#landingTransitionGuard`. Pointer, touch, wheel and keyboard input are blocked in both directions until the animation and its pin commit finish. The current scroll position is held; trailing momentum, held fingers and repeated keys are consumed rather than queued. Teardown cancels the guard, and reveal watchdogs prevent a stranded barrier.
+- Every upward return from Courses keeps two stops: Courses → the reverse caption → Reviews. The reverse caption remains on every round trip. Reviews returns to its pin's start + 2px with its cards reset below the viewport, fully reveals, and waits for a fresh downward gesture before streaming. One fresh upward gesture from that starting position returns to Services. Later forward Courses reveals may still use their shorter animation.
 - Badge expands from 160×160 circle → `calc(100vw - 48px) × calc(100vh - 48px)` rectangle, `border-radius: 16px`
 - Gold border + glow animate in proportionally during expansion
 - Vignette overlay, video scale settle 1.04→1.0, audio control at 95%

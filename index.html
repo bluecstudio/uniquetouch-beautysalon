@@ -4,21 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="format-detection" content="telephone=no">
-  <title>Unique Touch Beauty Salon — Book Your Moment</title>
-  <meta name="description" content="A moment of care, made for you. Facials, massages, waxing, lashes, nails and makeup at Unique Touch Beauty Salon in Curaçao.">
+  <title>Unique Touch Beauty &amp; Wellness — Book Your Moment</title>
+  <meta name="description" content="A moment of care, made for you. Facials, massages, waxing, lashes, nails and makeup at Unique Touch Beauty &amp; Wellness in Curaçao.">
   <link rel="canonical" href="https://uniquetouch.beauty/">
   <meta name="theme-color" content="#0A0906">
   <!-- Link previews (WhatsApp, iMessage, Instagram, Facebook, X) -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Unique Touch Beauty Salon">
+  <meta property="og:site_name" content="Unique Touch Beauty &amp; Wellness">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Unique Touch Beauty Salon — Book Your Moment">
+  <meta property="og:title" content="Unique Touch Beauty &amp; Wellness — Book Your Moment">
   <meta property="og:description" content="A moment of care, made for you. Facials, massages, waxing, lashes, nails and makeup in Curaçao.">
   <meta property="og:url" content="https://uniquetouch.beauty/">
   <meta property="og:image" content="https://uniquetouch.beauty/brand_assets/og-share-v3.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Unique Touch Beauty Salon logo: gold UT monogram with a butterfly on a soft cream background">
+  <meta property="og:image:alt" content="The Unique Touch Beauty &amp; Wellness logo: gold UT monogram with a butterfly on a soft cream background">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="brand_assets/favicon-192.png">
   <link rel="apple-touch-icon" href="/brand_assets/favicon-192.png">
@@ -1010,12 +1010,18 @@
       height: var(--svc-shell-h, 600px);
       overflow-x: clip;
       overflow-y: visible;
-      touch-action: pan-y;
+      touch-action: pan-y pinch-zoom;
       cursor: grab;
       user-select: none;
       -webkit-user-select: none;
     }
     .carousel-shell:active { cursor: grabbing; }
+    .carousel-shell .svc-card { touch-action: pinch-zoom; }
+    #landingTransitionGuard {
+      position:fixed; inset:0; z-index:2147483500; background:transparent;
+      touch-action:none; cursor:default; user-select:none; -webkit-user-select:none;
+    }
+    #landingTransitionGuard[hidden] { display:none; }
 
     /* Hidden-at-rest state for #services' reveal beat (revealTL, autoplayed
        by initServicesReveal()'s triggerReveal()). Lives in CSS so there's no
@@ -2541,139 +2547,36 @@
     }
     .footer-contact-link:hover { color: var(--gold); }
 
-    /* ── PRELOADER ───────────────────────────── */
+    /* ── BUTTERFLY PRELOADER ─────────────────── */
     #preloader {
       position: fixed;
       inset: 0;
       z-index: 1000;
-      background: #0A0906;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: visible;
-    }
-    #preloader.hidden { pointer-events: none; }
-
-    .pl-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0;
-      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      pointer-events: auto;
       user-select: none;
     }
-
-    /* UNIQUE word */
-    .pl-unique {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(3.5rem, 7.5vw, 108px);
-      font-weight: 400;
-      line-height: 1;
-      padding-bottom: 0.12em;
-      letter-spacing: 0.02em;
-      background: linear-gradient(180deg, #ffffff 0%, #ffffff 72%, rgba(0,0,0,0.35) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      opacity: 0;
-      transform: translateY(10px);
+    .pl-veil { position: absolute; inset: 0; background: var(--bg); }
+    #plButterfly { position: absolute; inset: 0; pointer-events: none; }
+    #plButterfly canvas { display: block; width: 100%; height: 100%; }
+    .pl-copy { position: absolute; inset: 0; pointer-events: none; }
+    .pl-aligned-text { position: absolute; display: block; margin: 0; white-space: nowrap; transform-origin: 0 0; }
+    .pl-word-ink { display: block; width: 100%; height: 100%; opacity: 0; }
+    .pl-loader-tagline {
+      position: absolute; margin: 0; text-align: center;
+      font-family: 'Montserrat', sans-serif; font-weight: 300;
+      line-height: 1.7; letter-spacing: .015em;
+      color: rgba(255,255,255,.50); opacity: 0; white-space: nowrap;
     }
-
-    /* Circle counter in center */
-    .pl-circle {
-      position: relative;
-      width: 80px;
-      height: 80px;
-      flex-shrink: 0;
-      margin: 0 1.5rem;
-      opacity: 0;
-      transform: translateY(10px);
+    .pl-loader-descriptor {
+      position:absolute; margin:0; text-align:center; opacity:0;
+      font-family:'Cinzel',serif; font-weight:400; line-height:1.25;
+      letter-spacing:.04em; color:var(--white); white-space:nowrap;
     }
-    .pl-circle-svg {
-      position: absolute;
-      inset: 0;
-      transform: rotate(-90deg);
-    }
-    .pl-ring-bg {
-      fill: none;
-      stroke: rgba(201,168,76,0.2);
-      stroke-width: 1.5;
-    }
-    .pl-ring-progress {
-      fill: none;
-      stroke: var(--gold);
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-dasharray: 220.9; /* 2π × 35.15 */
-      stroke-dashoffset: 220.9;
-      transition: none;
-    }
-    .pl-counter {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.9375rem;
-      font-weight: 400;
-      color: var(--gold);
-      letter-spacing: 0.04em;
-    }
-
-    /* TOUCH side (right) */
-    .pl-touch-group {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      position: relative;
-      opacity: 0;
-      transform: translateY(10px);
-    }
-    .pl-beauty-salon {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.25rem, 2.5vw, 34px);
-      font-weight: 400;
-      color: #ffffff;
-      text-align: right;
-      letter-spacing: 0.04em;
-      line-height: 1.2;
-      margin-bottom: 0.1em;
-    }
-    .pl-touch {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(3.5rem, 7.5vw, 108px);
-      font-weight: 400;
-      line-height: 1;
-      padding-bottom: 0.12em;
-      letter-spacing: 0.02em;
-      background: linear-gradient(180deg, #ffffff 0%, #ffffff 72%, rgba(0,0,0,0.35) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .pl-tagline {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 14px;
-      font-weight: 300;
-      color: rgba(255,255,255,0.5);
-      letter-spacing: 0.04em;
-      text-align: right;
-      align-self: flex-end;
-      margin-top: 0.5em;
-      opacity: 0;
-      transform: translateY(6px);
-    }
-
-    /* Expanding ellipse overlay (for exit transition) */
-    #pl-ellipse {
-      position: fixed;
-      z-index: 999;
-      border-radius: 50%;
-      border: 1.5px solid rgba(212,175,55,0.25);
-      box-shadow: 0 0 0 rgba(212,175,55,0);
-      pointer-events: none;
-      display: none; /* shown by JS at start of FLIP */
+    .pl-status {
+      position: absolute; width: 1px; height: 1px; padding: 0;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap;
     }
 
     /* ═══════════════════════════════════════════════════════════
@@ -2754,7 +2657,7 @@
         padding: 0 var(--gutter) var(--space-6);
       }
 
-      /* Header — Beauty Salon / tagline / UNIQUE / TOUCH, all centered.
+      /* Header — Beauty & Wellness / tagline / UNIQUE / TOUCH, all centered.
          display:contents flattens .hero-title-right so all four lines order freely. */
       .hero-titles {
         position: static;
@@ -3060,11 +2963,11 @@
         text-align: center;
         gap: 0.2rem;
       }
-      /* display:contents flattens this group so Beauty Salon / TOUCH become
+      /* display:contents flattens this group so Beauty & Wellness / TOUCH become
          direct flex children of .footer-head, reorderable like the hero
-         (.hero-title-right at ~L1984) — Beauty Salon stacks above UNIQUE. */
+         (.hero-title-right at ~L1984) — Beauty & Wellness stacks above UNIQUE. */
       .footer-title-right-group { display: contents; }
-      .footer-beauty-tag { order: 1; margin: 0 0 6px; font-size: 1.05rem; }
+      .footer-beauty-tag { order: 1; margin: 0 0 6px; font-size: clamp(11px,2.6vw,18px); white-space:nowrap; }
       .footer-title-left { order: 2; }
       .footer-title-right-group .footer-title-word { order: 3; }
       /* Same gradient-clip treatment as .hero-title-word (~L393-405), scaled
@@ -3120,31 +3023,7 @@
       /* Static footer book button — same sizing, not the FAB itself */
       #footerBookBtn { padding: 8px 16px; }
 
-      /* Preloader — vertical stack: UNIQUE / ◯ / TOUCH / Beauty Salon.
-         CSS-only (order + column) so the desktop layout and the FLIP exit
-         are untouched; the tagline is hidden but stays in the DOM. */
-      .pl-wrap { flex-direction: column; gap: 0.4rem; }
-      .pl-circle { width: 44px; height: 44px; margin: 0.6rem 0; }
-      .pl-counter { font-size: 0.7rem; }
-      /* transform:none so the group stops being the tagline's containing block
-         (a transformed element captures absolute descendants) → tagline can
-         anchor to .pl-wrap instead. Opacity reveal still applies. */
-      .pl-touch-group { align-items: center; position: static; transform: none !important; }
-      .pl-touch-group .pl-touch { order: 1; }
-      .pl-touch-group .pl-beauty-salon { order: 2; text-align: center; margin: 0.15rem 0 0; }
-      /* Tagline floats above UNIQUE (absolute → resolves to .pl-wrap). left/right
-         + text-align centers on the viewport without a transform, so the GSAP
-         y-reveal is unaffected; nowrap keeps it on one line. */
-      .pl-tagline {
-        display: block;
-        position: absolute;
-        bottom: calc(100% + 1rem);
-        left: 0; right: 0;
-        margin: 0;
-        text-align: center;
-        font-size: 0.75rem;
-        white-space: nowrap;
-      }
+
     }
 
     /* ── SMALL PHONE (≤480) — tighten further ── */
@@ -3183,16 +3062,16 @@
          here and was clipped mid-word — let it wrap, balanced, instead. */
       .courses-desc-2 { white-space: normal !important; text-wrap: balance; }
       /* The footer's right-half column is only ~144px wide at 320: the Book
-         pill ran past the gold border and "Beauty Salon" broke onto two
+         pill ran past the gold border and "Beauty & Wellness" broke onto two
          lines. A tighter pill (nav twin kept identical) + a one-line tag. */
       #bookBtn, #footerBookBtn { padding: 8px 10px; gap: 6px; }
       #footerBookAnchor { width: auto; }
-      .footer-beauty-tag { font-size: 0.9rem; white-space: nowrap; }
+      .footer-beauty-tag { font-size: 11px; white-space: nowrap; }
     }
 
     /* Short phones — an iPhone SE in Safari is ~375x548 visible. The stacked
        hero (wordmark, badge, copy, two CTAs) is taller than that, and since
-       it is bottom-anchored the top of it ("Beauty Salon") slid up under the
+       it is bottom-anchored the top of it ("Beauty & Wellness") slid up under the
        Menu / Find Your Treatment buttons (measured: up to 53px of overlap at
        ≤600px tall). A slightly smaller wordmark and badge plus tighter gaps
        give that height back; taller phones are untouched. */
@@ -3317,32 +3196,15 @@
 <div class="premium-cursor" aria-hidden="true"></div>
 
 <!-- ═══════════════ PRELOADER ═══════════ -->
-<div id="preloader">
-  <div class="pl-wrap">
-    <!-- UNIQUE (left) -->
-    <span class="pl-unique" id="plUnique">UNIQUE</span>
-
-    <!-- Progress circle (center) -->
-    <div class="pl-circle" id="plCircle">
-      <svg class="pl-circle-svg" viewBox="0 0 80 80" fill="none">
-        <circle class="pl-ring-bg"        cx="40" cy="40" r="35.15"/>
-        <circle class="pl-ring-progress"  cx="40" cy="40" r="35.15" id="plRingProgress"/>
-      </svg>
-      <span class="pl-counter" id="plCounter">0%</span>
-    </div>
-
-    <!-- TOUCH group (right) -->
-    <div class="pl-touch-group" id="plTouchGroup">
-      <span class="pl-beauty-salon">Beauty Salon</span>
-      <span class="pl-touch">TOUCH</span>
-      <p class="pl-tagline" id="plTagline">where every touch feels truly unique.</p>
-    </div>
-  </div>
+<div id="preloader" data-phase="gathering" aria-busy="true">
+  <div class="pl-veil"></div>
+  <div class="pl-copy" aria-hidden="true"></div>
+  <div id="plButterfly" aria-hidden="true" data-renderer="pending"></div>
+  <span class="pl-status" role="status">Preparing your Unique Touch experience.</span>
 </div>
-<!-- Expanding ellipse for exit transition -->
-<div id="pl-ellipse"></div>
 
 <!-- ═══════════════ NAV ═══════════════ -->
+<div id="landingTransitionGuard" hidden aria-hidden="true"></div>
 <!-- ═══════════ MENU BACKDROP ══════════ -->
 <div class="menu-backdrop" id="menuBackdrop"></div>
 
@@ -3413,7 +3275,7 @@
 <section id="hero" data-cursor-state="hero" style="visibility:hidden; opacity:0;">
   <!-- The visible UNIQUE / TOUCH wordmark is split across decorative spans;
        this is the page's one real heading, for search and screen readers. -->
-  <h1 class="sr-only">Unique Touch Beauty Salon in Curaçao</h1>
+  <h1 class="sr-only">Unique Touch Beauty &amp; Wellness in Curaçao</h1>
   <div class="hs-stage" id="hsStage">
 
     <div class="hero-card" id="heroCard">
@@ -3423,7 +3285,7 @@
       <div class="hero-titles">
         <span class="hero-title-word">UNIQUE</span>
         <div class="hero-title-right">
-          <span class="hero-beauty-salon">Beauty Salon</span>
+          <span class="hero-beauty-salon">Beauty &amp; Wellness</span>
           <span class="hero-title-word">TOUCH</span>
           <span class="hero-touch-tag">where every touch is truly unique.</span>
         </div>
@@ -3800,7 +3662,7 @@
       <a href="https://www.tiktok.com/@uniquetouch.beautysalon" target="_blank" rel="noopener" class="btn-ghost socials-btn"><span class="btn-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-label">Be part of our journey</span></a>
     </div>
     <div class="gif-wrap">
-      <img src="brand_assets/socialss.webp" alt="Unique Touch Beauty Salon" loading="lazy" decoding="async">
+      <img src="brand_assets/socialss.webp" alt="Unique Touch Beauty &amp; Wellness" loading="lazy" decoding="async">
     </div>
   </div>
   <div class="socials-dim" id="socialsDim" aria-hidden="true"></div>
@@ -3855,12 +3717,12 @@
         </div>
         <div class="footer-title-right-group">
           <span class="footer-title-word from-right" id="footerWordTouch">TOUCH</span>
-          <div class="footer-beauty-tag">Beauty Salon</div>
+          <div class="footer-beauty-tag">Beauty &amp; Wellness</div>
         </div>
       </div>
       <div class="footer-head-sub">
         <div class="footer-top-right">
-          <p class="footer-location">Beauty Salon in the beautiful island of <em>Curaçao</em></p>
+          <p class="footer-location">Beauty &amp; Wellness on the beautiful island of <em>Curaçao</em></p>
 
           <!-- Real, statically-laid-out button — NOT position:fixed, no JS
                position tracking. Warp-fades in via the footer parallax
@@ -3948,8 +3810,86 @@ let heroGlideActive = false;
 // handler (see _onViewportChange) to keep a ScrollTrigger.refresh() — a
 // synchronous remeasure of every pin — from landing in the middle of a beat
 // that is actively clamping window.scrollY to a fixed point.
+// A reveal owns input until it lands. Trailing momentum and a finger/key
+// held through it are discarded, rather than becoming the next command.
+const landingInput = (function(){
+  const shield=document.getElementById('landingTransitionGuard');
+  const touches=new Set(),blockedTouches=new Set(),keys=new Set(),blockedKeys=new Set();
+  let phase='',anchor=0,draining=false,raf=0,timer=0,lastBlocked=0,ignoreClick=false,previousBusy=null;
+  let wheelAt=0,wheelSign=0,wheelPeak=0,wheelMin=Infinity;
+  const stop=event=>{if(event.cancelable)event.preventDefault();event.stopImmediatePropagation();};
+  function clearDrain(){draining=false;ignoreClick=false;anchor=window.scrollY;}
+  function tick(now){
+    raf=0;
+    if(!phase&&!draining)return;
+    if(!window.ScrollTrigger?.isRefreshing&&Math.abs(window.scrollY-anchor)>.5){lastBlocked=now;window.scrollTo(0,anchor);}
+    if(!phase&&!blockedTouches.size&&!blockedKeys.size&&now-lastBlocked>140)draining=false;
+    if(phase||draining)raf=requestAnimationFrame(tick);
+  }
+  function run(){if(!raf)raf=requestAnimationFrame(tick);}
+  function unlock(expected){
+    if(!phase||(expected&&phase!==expected))return;
+    phase='';clearTimeout(timer);shield.hidden=true;delete document.documentElement.dataset.landingTransition;
+    if(previousBusy===null)document.body.removeAttribute('aria-busy');else document.body.setAttribute('aria-busy',previousBusy);
+    anchor=window.scrollY;lastBlocked=performance.now();draining=true;run();
+  }
+  function lock(next,options={}){
+    if(!phase){anchor=window.scrollY;previousBusy=document.body.getAttribute('aria-busy');}
+    phase=next;draining=false;ignoreClick=true;
+    touches.forEach(id=>blockedTouches.add(id));keys.forEach(key=>blockedKeys.add(key));
+    shield.hidden=false;document.documentElement.dataset.landingTransition=next;document.body.setAttribute('aria-busy','true');
+    clearTimeout(timer);
+    timer=setTimeout(()=>{
+      if(phase!==next)return;
+      if(options.onTimeout)options.onTimeout();else unlock(next);
+    },20000);
+    run();
+  }
+  window.addEventListener('wheel',event=>{
+    const now=performance.now(),amount=Math.abs(event.deltaY),sign=Math.sign(event.deltaY);
+    const fresh=now-wheelAt>140||(sign&&wheelSign&&sign!==wheelSign)||(amount>wheelMin*2+6&&wheelMin<wheelPeak*.5);
+    if(fresh){wheelPeak=amount;wheelMin=amount;}else{wheelPeak=Math.max(wheelPeak,amount);wheelMin=Math.min(wheelMin,amount);}
+    wheelAt=now;if(sign)wheelSign=sign;
+    if(!phase&&draining&&fresh)clearDrain();
+    if(phase||draining){lastBlocked=now;stop(event);}
+  },{capture:true,passive:false});
+  window.addEventListener('touchstart',event=>{
+    Array.from(event.changedTouches).forEach(touch=>touches.add(touch.identifier));
+    if(phase){Array.from(event.changedTouches).forEach(touch=>blockedTouches.add(touch.identifier));lastBlocked=performance.now();stop(event);}
+    else if(!blockedTouches.size)clearDrain();
+  },{capture:true,passive:false});
+  window.addEventListener('touchmove',event=>{
+    if(phase||Array.from(event.touches).some(touch=>blockedTouches.has(touch.identifier))){lastBlocked=performance.now();stop(event);}
+  },{capture:true,passive:false});
+  function endTouch(event){
+    let wasBlocked=!!phase;
+    Array.from(event.changedTouches).forEach(touch=>{if(blockedTouches.has(touch.identifier))wasBlocked=true;touches.delete(touch.identifier);blockedTouches.delete(touch.identifier);});
+    if(wasBlocked){lastBlocked=performance.now();ignoreClick=true;if(event.cancelable)event.preventDefault();}
+    // Let existing drag/glide handlers release their pressed state.
+  }
+  window.addEventListener('touchend',endTouch,{capture:true,passive:false});
+  window.addEventListener('touchcancel',endTouch,{capture:true,passive:false});
+  window.addEventListener('keydown',event=>{
+    if(event.metaKey||event.ctrlKey)return;
+    const key=event.code||event.key;keys.add(key);
+    if(phase||(event.repeat&&blockedKeys.has(key))){blockedKeys.add(key);lastBlocked=performance.now();stop(event);}
+    else if(!event.repeat)clearDrain();
+  },{capture:true,passive:false});
+  window.addEventListener('keyup',event=>{
+    const key=event.code||event.key,blocked=blockedKeys.has(key);keys.delete(key);blockedKeys.delete(key);
+    if(phase||blocked){lastBlocked=performance.now();stop(event);}
+  },{capture:true,passive:false});
+  ['pointerdown','mousedown'].forEach(type=>window.addEventListener(type,event=>{
+    if(phase){lastBlocked=performance.now();stop(event);}else clearDrain();
+  },{capture:true,passive:false}));
+  ['pointermove','mousemove','pointerup','mouseup','click','dblclick','contextmenu'].forEach(type=>window.addEventListener(type,event=>{
+    if(phase||(type==='click'&&ignoreClick&&performance.now()-lastBlocked<350)){stop(event);}else if(type==='click')ignoreClick=false;
+  },{capture:true,passive:false}));
+  return {lock,unlock,cancel(){unlock();},reanchor(y=window.scrollY){anchor=y;},get locked(){return !!phase;},get holding(){return !!phase||draining;},get scrollY(){return anchor;}};
+})();
+
 function scrollBeatLocked() {
-  return !!(heroHandoffActive || reviewsRevealActive || heroGlideActive);
+  return !!(heroHandoffActive || reviewsRevealActive || heroGlideActive || landingInput.holding);
 }
 
 let navShown = true; // buttons start visible
@@ -4665,102 +4605,80 @@ function svcNavigate(direction) {
   }, 580);
 }
 
-// ── Drag handlers ──────────────────────────────────────────────
-// The carousel shell is 600px tall but the cards only occupy the middle slice.
-// A touch above or below the cards used to still latch svcIsDragging=true
-// (pan-y let the browser scroll vertically, but the drag state was still on
-// and could swallow the follow-up tap). The handlers below only start a drag
-// when the initial pointer is inside a .svc-card, and the first ~10px of a
-// touch is direction-locked — a mostly-vertical gesture releases the drag so
-// the page scrolls cleanly through the carousel instead of being read as a
-// horizontal swipe.
+// A touch that starts on a card belongs to the card until its direction is
+// clear. Diagonal drags stay horizontal; a deliberate vertical swipe is
+// forwarded to the page. Empty space keeps normal native vertical scrolling.
 (function() {
-  var shell = document.getElementById('carouselShell');
-  var startY       = 0;
-  var dirLocked    = false;
-  var dirIsHorizontal = false;
-  var DIR_LOCK_PX  = 10;
-
-  function onStart(x, y, target) {
-    if (svcIsAnimating) return;
-    // Only start a drag when the pointer is actually on a card (center or
-    // side). Taps on the empty shell area above/below the cards fall through
-    // to normal page scrolling.
-    if (!target || !target.closest || !target.closest('.svc-card')) return;
-    svcIsDragging   = true;
-    svcDragStartX   = x;
-    startY          = y;
-    svcLastX        = x;
-    svcLastTime     = Date.now();
-    svcLastVelocity = 0;
-    svcDragDelta    = 0;
-    dirLocked       = false;
-    dirIsHorizontal = false;
+  const shell=document.getElementById('carouselShell');
+  let mode=null,startY=0,lastY=0,touchId=null,source=null,travel=0;
+  const HORIZONTAL_SLOP=14,VERTICAL_SLOP=44;
+  function resetCard(){
+    const center=svcSlots.find(slot=>slot.offset===0);
+    if(center)svcApplyStyle(center.el,0,0,true);
   }
-
-  function onMove(x, y) {
-    if (!svcIsDragging) return;
-    // Direction lock on the first ~10px: if the gesture is more vertical
-    // than horizontal, release the drag so the browser's own vertical pan
-    // (shell is touch-action: pan-y) takes over cleanly.
-    if (!dirLocked) {
-      var dx = Math.abs(x - svcDragStartX);
-      var dy = Math.abs(y - startY);
-      if (dx > DIR_LOCK_PX || dy > DIR_LOCK_PX) {
-        dirLocked = true;
-        dirIsHorizontal = dx > dy;
-        if (!dirIsHorizontal) {
-          svcIsDragging = false;
-          var centerSlot = svcSlots.find(function(s) { return s.offset === 0; });
-          if (centerSlot) svcApplyStyle(centerSlot.el, 0, 0, true);
-          return;
-        }
-      }
+  function start(x,y,target,kind,id){
+    if(svcIsAnimating||!target.closest?.('.svc-card'))return;
+    source=kind;touchId=id;mode=kind==='mouse'?'horizontal':'pending';
+    svcIsDragging=true;svcWasDrag=false;svcDragStartX=x;startY=lastY=y;travel=0;
+    svcLastX=x;svcLastTime=performance.now();svcLastVelocity=0;svcDragDelta=0;
+  }
+  function move(x,y,event){
+    if(!mode)return;
+    const dx=Math.abs(x-svcDragStartX),dy=Math.abs(y-startY);travel=Math.max(travel,dx,dy);
+    if(mode==='pending'){
+      if(dy>=VERTICAL_SLOP&&dy>dx*1.8+12){
+        mode='vertical';svcIsDragging=false;svcWasDrag=true;resetCard();
+      }else if(dx>=HORIZONTAL_SLOP){mode='horizontal';}
     }
-    var now = Date.now(), dt = now - svcLastTime;
-    if (dt > 0) svcLastVelocity = (x - svcLastX) / dt;
-    svcLastX    = x;
-    svcLastTime = now;
-    svcDragDelta = x - svcDragStartX;
-    var centerSlot = svcSlots.find(function(s) { return s.offset === 0; });
-    if (centerSlot) {
-      var visualDelta = svcElasticDelta(svcDragDelta, SVC_DRAG_MAX_TRAVEL);
-      centerSlot.el.style.transition = 'none';
-      centerSlot.el.style.transform = 'translate(calc(-50% + ' + visualDelta + 'px), -50%)';
+    if(source==='touch'&&event.cancelable)event.preventDefault();
+    if(mode==='vertical'){
+      const delta=lastY-y;lastY=y;
+      window.scrollBy(0,delta);
+      return;
+    }
+    // Keep the page's gesture/section handlers out of a pending or horizontal
+    // card drag, including a finger that wanders vertically after it locks.
+    if(source==='touch')event.stopImmediatePropagation();
+    if(mode!=='horizontal')return;
+    const now=performance.now(),dt=now-svcLastTime;
+    if(dt>0)svcLastVelocity=(x-svcLastX)/dt;
+    svcLastX=x;svcLastTime=now;svcDragDelta=x-svcDragStartX;
+    const center=svcSlots.find(slot=>slot.offset===0);
+    if(center){
+      center.el.style.transition='none';
+      center.el.style.transform='translate(calc(-50% + '+svcElasticDelta(svcDragDelta,SVC_DRAG_MAX_TRAVEL)+'px), -50%)';
     }
   }
-
-  function onEnd() {
-    if (!svcIsDragging) return;
-    svcIsDragging = false;
-    svcWasDrag = Math.abs(svcDragDelta) > 5;
-    if (Math.abs(svcDragDelta) > 60 || Math.abs(svcLastVelocity) > 0.3) {
-      var dir = (svcDragDelta < 0 || svcLastVelocity < -0.3) ? 1 : -1;
-      svcDragDelta = 0;
-      svcNavigate(dir);
-    } else {
-      svcDragDelta = 0;
-      var centerSlot = svcSlots.find(function(s) { return s.offset === 0; });
-      if (centerSlot) svcApplyStyle(centerSlot.el, 0, 0, true);
-    }
+  function finish(cancelled=false){
+    if(!mode)return;
+    const horizontal=mode==='horizontal',delta=svcDragDelta,velocity=svcLastVelocity;
+    svcWasDrag=cancelled||mode==='vertical'||travel>8;
+    mode=source=touchId=null;svcIsDragging=false;svcDragDelta=0;
+    if(!cancelled&&horizontal&&(Math.abs(delta)>60||Math.abs(velocity)>.3)){
+      svcNavigate(delta<0||velocity<-.3?1:-1);
+    }else resetCard();
   }
-
-  shell.addEventListener('mousedown',  function(e) { onStart(e.clientX, e.clientY, e.target); });
-  window.addEventListener('mousemove', function(e) { onMove(e.clientX, e.clientY);  });
-  window.addEventListener('mouseup',   onEnd);
-
-  shell.addEventListener('touchstart', function(e) {
-    onStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
-  }, { passive: true });
-  window.addEventListener('touchmove', function(e) {
-    if (!svcIsDragging) return;
-    onMove(e.touches[0].clientX, e.touches[0].clientY);
-  }, { passive: true });
-  window.addEventListener('touchend',  onEnd);
-
-  shell.addEventListener('click', function(e) {
-    if (svcWasDrag) { e.preventDefault(); svcWasDrag = false; }
-  }, true);
+  shell.addEventListener('mousedown',event=>{if(event.button===0)start(event.clientX,event.clientY,event.target,'mouse',null);});
+  window.addEventListener('mousemove',event=>{if(source==='mouse')move(event.clientX,event.clientY,event);});
+  window.addEventListener('mouseup',()=>{if(source==='mouse')finish();});
+  shell.addEventListener('touchstart',event=>{
+    if(event.touches.length!==1){finish(true);return;}
+    const touch=event.touches[0];start(touch.clientX,touch.clientY,event.target,'touch',touch.identifier);
+  },{passive:true});
+  window.addEventListener('touchmove',event=>{
+    if(source!=='touch')return;
+    if(event.touches.length!==1){finish(true);return;}
+    const touch=Array.from(event.touches).find(item=>item.identifier===touchId);
+    if(touch)move(touch.clientX,touch.clientY,event);
+  },{passive:false});
+  window.addEventListener('touchend',event=>{
+    if(source==='touch'&&!Array.from(event.touches).some(touch=>touch.identifier===touchId))finish();
+  },{passive:true});
+  window.addEventListener('touchcancel',()=>{if(source==='touch')finish(true);},{passive:true});
+  shell.addEventListener('click',event=>{
+    if(svcWasDrag&&event.detail!==0){event.preventDefault();event.stopImmediatePropagation();}
+    svcWasDrag=false;
+  },true);
 })();
 
 svcInit();
@@ -4965,220 +4883,222 @@ document.addEventListener("DOMContentLoaded", () => {
   window.scrollTo(0, 0);
   document.body.style.overflow = 'hidden';
 
-  // ── Preloader ─────────────────────────────────────────────────────────────
+  // ── Preloader: gather together, breathe, expand into the hero ─────────────
   (function() {
-    const preloader     = document.getElementById('preloader');
-    const plEllipse     = document.getElementById('pl-ellipse');
-    const plUnique      = document.getElementById('plUnique');
-    const plCircle      = document.getElementById('plCircle');
-    const plRing        = document.getElementById('plRingProgress');
-    const plCounter     = document.getElementById('plCounter');
-    const plTouchGroup  = document.getElementById('plTouchGroup');
-    const plBeautySalon = document.querySelector('.pl-beauty-salon');
-    const plTouch       = document.querySelector('.pl-touch');
-    const plTagline     = document.getElementById('plTagline');
-    const hero          = document.getElementById('hero');
+    const preloader = document.getElementById('preloader');
+    const hero = document.getElementById('hero');
     if (!preloader || !hero) return;
+    const copy = preloader.querySelector('.pl-copy');
+    const veil = preloader.querySelector('.pl-veil');
+    const host = document.getElementById('plButterfly');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const sources = [...hero.querySelectorAll('.hero-title-word')];
+    const labels = [...hero.querySelectorAll('.hero-beauty-salon, .hero-touch-tag')];
+    const tagline = hero.querySelector('.hero-tagline');
+    const paragraph = hero.querySelector('.hero-sub');
+    const actions = hero.querySelector('.hero-ctas');
+    const badge = document.getElementById('videoBadge');
+    const nav = [document.getElementById('menuBtn'), document.getElementById('bookBtn')];
+    const rising = [...labels,tagline,paragraph,actions].filter(Boolean);
+    const revealing = [...sources,...rising,badge,...nav].filter(Boolean);
+    const words = sources.map(source => {
+      const word = document.createElement('span');
+      word.className = 'pl-aligned-text';
+      const ink = document.createElement('span');
+      ink.className = 'pl-word-ink';
+      ink.textContent = source.textContent;
+      word.append(ink);copy.append(word);
+      return word;
+    });
+    const inks = words.map(word=>word.firstElementChild);
+    const loaderDescriptor=document.createElement('p');
+    loaderDescriptor.className='pl-loader-descriptor';
+    loaderDescriptor.textContent=hero.querySelector('.hero-beauty-salon').textContent;
+    copy.append(loaderDescriptor);
+    const loaderTagline=document.createElement('p');
+    loaderTagline.className='pl-loader-tagline';
+    loaderTagline.textContent=hero.querySelector('.hero-touch-tag').textContent;
+    copy.append(loaderTagline);
+    const flight = {progress:0};
+    let poses = [], loaderStacked = false, heroStacked = false, sculpture = null, unlocked = false, exiting = false;
+    let entrance = null, exitTimeline = null, readyTimer = 0;
+    const delay = ms => new Promise(resolve=>setTimeout(resolve,ms));
+    gsap.set(revealing,{opacity:0});
+    gsap.set(rising,{y:16});
 
-    // Single, idempotent exit for the preloader's scroll lock. Reachable from
-    // three paths — the flip timeline's onComplete (normal), the runFlip
-    // catch (a layout/measure error must never trap the visitor), and a hard
-    // failsafe timeout (worst-case happy path ≈ 11s: 2.3s counter + 6s video
-    // cap + exit + flip).
-    let _unlocked = false;
-    function releaseScrollLock() {
-      if (_unlocked) return;
-      _unlocked = true;
-      hero.style.visibility = 'visible';
-      hero.style.opacity    = '1';
-      preloader.style.display = 'none';
-      if (plEllipse) plEllipse.style.display = 'none';
-      document.body.style.overflow = '';
-      // #services' pin is created synchronously at parse time, before this
-      // preloader's own DOMContentLoaded-scoped ScrollTrigger setup has run —
-      // so it always measures against an incomplete layout and pins itself
-      // immediately (position:fixed, on top of the hero). A plain refresh()
-      // recalculates start/end but doesn't un-stick an already-engaged pin;
-      // only killing and recreating it (what initServicesReveal() does) does.
-      // That correction previously only ran on window 'load', which on a real
-      // mobile connection can fire long after this preloader has already
-      // finished and revealed the hero — leaving the cards visibly pinned
-      // over it in the meantime. Re-run it here so the fix lands before the
-      // hero is ever shown, regardless of how long other assets take.
-      if (typeof initServicesReveal === 'function') initServicesReveal();
-      ScrollTrigger.refresh();
-    }
-    setTimeout(releaseScrollLock, 13000);
-
-    const CIRC = 220.9; // 2π × 35.15
-
-    // Phase 1 — reveal preloader text (headers together, circle after, tagline last)
-    gsap.timeline({ delay: 0.25 })
-      .to([plUnique, plTouchGroup], { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' })
-      .to(plCircle,  { opacity: 1, y: 0, duration: 0.5,  ease: 'power2.out' }, '-=0.35')
-      .to(plTagline, { opacity: 1, y: 0, duration: 0.4,  ease: 'power2.out' }, '+=0.1')
-      // Phase 2 — counter 0→100% with ring fill.
-      // The morph video (vmVideo) must have a decodable frame before the site
-      // opens, or the scroll reveal starts on a black circle on slow
-      // connections. So the counter runs to 92% on its own clock, and the last
-      // 8% waits for the video (capped at 6s so a dead connection never traps
-      // the visitor on the preloader).
-      .add(() => {
-        const proxy   = { v: 0 };
-        const vmVid   = document.getElementById('vmVideo');
-        const bgVid   = document.querySelector('.hero-bg video');
-        // Kick playback now, behind the overlay — forces iOS to fetch + decode
-        // the first frame instead of waiting until the element is shown.
-        [vmVid, bgVid].forEach(v => { if (v) v.play().catch(() => {}); });
-
-        const videoReady = () => !vmVid || vmVid.readyState >= 2; // HAVE_CURRENT_DATA
-
-        function render() {
-          plCounter.textContent = Math.min(100, Math.round(proxy.v)) + '%';
-          plRing.style.strokeDashoffset = (CIRC * (1 - proxy.v / 100)).toFixed(3);
+    function placeWords() {
+      const progress=flight.progress;
+      const spread=Math.max(0,Math.min(1,(progress-.22)/.78));
+      const staggered=spread*spread*(3-2*spread);
+      words.forEach((word,i)=>{
+        const pose=poses[i];if(!pose)return;
+        let move=progress,lift=progress,grow=progress;
+        if(loaderStacked&&!heroStacked){
+          // A portrait tablet opens into a wide hero: spread sideways first.
+          move=1-Math.pow(1-progress,4);lift=grow=staggered;
+        }else if(!loaderStacked&&heroStacked){
+          move=grow=staggered;lift=i===0?1-Math.pow(1-progress,3):progress;
         }
-        function finish() {
-          gsap.to(proxy, { v: 100, duration: 0.45, ease: 'power1.out', onUpdate: render, onComplete: doExit });
-        }
-        gsap.to(proxy, {
-          v: 92,
-          duration: 2.3,
-          ease: 'power2.inOut',
-          onUpdate: render,
-          onComplete() {
-            if (videoReady()) { finish(); return; }
-            let done = false;
-            const go = () => {
-              if (done) return;
-              done = true;
-              clearTimeout(cap);
-              vmVid.removeEventListener('loadeddata', go);
-              vmVid.removeEventListener('canplay', go);
-              finish();
-            };
-            const cap = setTimeout(go, 6000);
-            vmVid.addEventListener('loadeddata', go);
-            vmVid.addEventListener('canplay', go);
-          }
-        });
+        gsap.set(word,{x:pose.x*(1-move),y:pose.y*(1-lift),scale:1+(pose.scale-1)*(1-grow),transformOrigin:'0 0'});
       });
-
-    function doExit() {
-      // Ensure ring shows 100% and counter reads "100%"
-      plCounter.textContent = '100%';
-      plRing.style.strokeDashoffset = '0';
-
-      gsap.timeline()
-        .to({}, { duration: 0.35 })
-        .to(plRing, { opacity: 0, duration: 0.3, ease: 'power2.in' })
-        .to([plBeautySalon, plTagline, plCounter], {
-          opacity: 0, duration: 0.25, ease: 'power2.in'
-        })
-        .add(runFlip);
+      if(sculpture)sculpture.state.burst=flight.progress;
     }
-
-    function runFlip() {
-      try { runFlipInner(); } catch (e) { releaseScrollLock(); }
+    function alignComposition() {
+      if(unlocked)return;
+      const rects=sources.map(source=>source.getBoundingClientRect());
+      heroStacked=rects[1].top-rects[0].top>rects[0].height*.6;
+      loaderStacked=innerWidth<768||innerHeight>=innerWidth;
+      const finalFont=Math.min(...sources.map(source=>parseFloat(getComputedStyle(source).fontSize)));
+      const fontSize=loaderStacked?Math.min(52,innerWidth*.13,finalFont*.80):Math.min(66,innerWidth*.055);
+      const scales=sources.map(source=>fontSize/parseFloat(getComputedStyle(source).fontSize));
+      const gap=fontSize*.20;
+      const heights=rects.map((rect,i)=>rect.height*scales[i]);
+      const rowGap=fontSize*.02;
+      const nameWidth=loaderStacked?Math.max(...rects.map((rect,i)=>rect.width*scales[i])):rects.reduce((total,rect,i)=>total+rect.width*scales[i],gap);
+      const nameHeight=loaderStacked?heights.reduce((total,height)=>total+height,rowGap):Math.max(...heights);
+      const taglineFont=loaderStacked?Math.max(11,Math.min(14,innerWidth*.031)):14;
+      const taglineGap=loaderStacked?8:12;
+      const taglineHeight=taglineFont*1.7;
+      const descriptorFont=Math.max(13,Math.min(22,fontSize*.32));
+      const descriptorGap=10,descriptorHeight=descriptorFont*1.25;
+      const artWidth=Math.min(400,innerWidth*.72,innerHeight*.39);
+      const artHeight=artWidth*.78;
+      const space=Math.max(12,Math.min(22,innerHeight*.024));
+      const top=(innerHeight-artHeight-space-nameHeight-descriptorGap-descriptorHeight-taglineGap-taglineHeight)/2;
+      const nameTop=top+artHeight+space;
+      let left=(innerWidth-nameWidth)/2;
+      poses=sources.map((source,i)=>{
+        const rect=rects[i],style=getComputedStyle(source),word=words[i];
+        for(const property of ['fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing','color'])word.style[property]=style[property];
+        for(const property of ['backgroundImage','backgroundClip','webkitBackgroundClip','webkitTextFillColor'])word.firstElementChild.style[property]=style[property];
+        Object.assign(word.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
+        const initialLeft=loaderStacked?(innerWidth-rect.width*scales[i])/2:left;
+        const initialTop=nameTop+(loaderStacked&&i===1?heights[0]+rowGap:0);
+        const pose={x:initialLeft-rect.left,y:initialTop-rect.top,scale:scales[i]};
+        left+=rect.width*scales[i]+gap;
+        return pose;
+      });
+      Object.assign(loaderDescriptor.style,{left:'16px',width:(innerWidth-32)+'px',top:(nameTop+nameHeight+descriptorGap)+'px',fontSize:descriptorFont+'px'});
+      Object.assign(loaderTagline.style,{left:'16px',width:(innerWidth-32)+'px',top:(nameTop+nameHeight+descriptorGap+descriptorHeight+taglineGap)+'px',fontSize:taglineFont+'px'});
+      sculpture?.layout({width:innerWidth,height:innerHeight,x:innerWidth/2,y:top+artHeight*.52,size:artWidth/2.8});
+      placeWords();
     }
-
-    function runFlipInner() {
-      // Reveal hero behind the preloader overlay so DOM rects are accurate
-      hero.style.visibility = 'visible';
-      hero.style.opacity    = '1';
-
-      // Correct the mis-measured #services pin now, before the overlay fade
-      // below runs — this previously only happened in releaseScrollLock() at
-      // this timeline's onComplete, but the preloader overlay (tl.to below)
-      // starts fading out well before that, at z-index 1000 above #services'
-      // z-index 11. If #services is still stuck mis-pinned (position:fixed,
-      // transparent, on top of the hero) when the overlay becomes see-through,
-      // the card stack flashes into view over the hero until onComplete
-      // finally un-sticks it. Fixing it here closes that window entirely.
-      if (typeof initServicesReveal === 'function') initServicesReveal();
+    function prepareHero() {
+      hero.style.visibility='visible';hero.style.opacity='1';
+      // Rebuild the services pin before any of the veil becomes transparent.
+      if(typeof initServicesReveal==='function')initServicesReveal();
       ScrollTrigger.refresh();
+      alignComposition();
+    }
+    function releaseScrollLock() {
+      if(unlocked)return;
+      clearTimeout(failsafe);clearTimeout(readyTimer);
+      entrance?.kill();exitTimeline?.kill();
+      unlocked=true;
+      preloader.style.display='none';document.body.style.overflow='';
+      // Keep the original unlocked-page measurement order for reverse scroll.
+      try { prepareHero(); } finally {
+        gsap.set(revealing,{opacity:1});
+        gsap.set(rising,{clearProps:'transform'});
+        sculpture?.dispose();sculpture=null;
+        preloader.dataset.phase='complete';preloader.setAttribute('aria-busy','false');
+        preloader.querySelector('.pl-status').textContent='Your experience is ready.';
+        removeEventListener('resize',alignComposition);
+        motion.removeEventListener('change',onMotionChange);
+        removeEventListener('pagehide',onPageHide);
+      }
+    }
+    const failsafe=setTimeout(releaseScrollLock,16000);
+    function onPageHide(){releaseScrollLock();}
+    function onMotionChange(){if(motion.matches)releaseScrollLock();}
+    addEventListener('resize',alignComposition,{passive:true});
+    addEventListener('pagehide',onPageHide);
+    motion.addEventListener('change',onMotionChange);
+    alignComposition();
+    const fontsReady=Promise.race([document.fonts.ready,delay(1800)]).then(alignComposition);
+    document.fonts.ready.then(alignComposition);
 
-      // Reduced motion: skip the word-FLIP + ellipse-morph choreography
-      // entirely — hero is already visible behind the overlay above, so a
-      // single short opacity fade is enough to reveal it.
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        gsap.to(preloader, { opacity: 0, duration: 0.4, ease: 'power2.inOut', onComplete: releaseScrollLock });
+    function startEntrance(scene) {
+      if(unlocked||exiting){scene?.dispose();return;}
+      sculpture=scene;alignComposition();
+      if(motion.matches){
+        gsap.set(inks,{opacity:1,y:0,scale:1});
+        gsap.set([loaderDescriptor,loaderTagline],{opacity:1,y:0});
+        preloader.dataset.phase='breathing';
         return;
       }
-
-      // Capture preloader word positions (viewport-relative)
-      const uRect = plUnique.getBoundingClientRect();
-      const tRect = plTouch.getBoundingClientRect();
-
-      // Capture hero title word positions
-      const heroWords = hero.querySelectorAll('.hero-title-word');
-      const huRect    = heroWords[0] ? heroWords[0].getBoundingClientRect() : null;
-      const htRect    = heroWords[1] ? heroWords[1].getBoundingClientRect() : null;
-
-      // Capture hero card bounds for ellipse expansion target
-      const hCard  = hero.querySelector('.hero-card');
-      const hcRect = hCard ? hCard.getBoundingClientRect()
-                           : { left: 24, top: 24, width: window.innerWidth - 48, height: window.innerHeight - 24 };
-
-      // Initialise pl-ellipse at circle position
-      const cRect = plCircle.getBoundingClientRect();
-      gsap.set(plEllipse, {
-        display: 'block',
-        left:   cRect.left,  top:    cRect.top,
-        width:  cRect.width, height: cRect.height,
-        borderRadius: '50%', opacity: 1
+      return new Promise(resolve=>{
+        // One entrance clock: the name resolves as the loose crystals land.
+        entrance=gsap.timeline({onComplete:()=>{
+          if(unlocked||exiting){resolve();return;}
+          preloader.dataset.phase='breathing';
+          if(!scene){resolve();return;}
+          // The renderer flaps continuously, including during assembly.
+          // Give the fully formed butterfly two complete visible cycles.
+          scene.waitForFlaps(2).then(resolve);
+        }});
+        if(scene)entrance.to(scene.state,{gather:1,duration:1.65,ease:'power2.out'},0);
+        entrance.fromTo(inks,{opacity:0,y:14,scale:.96},{opacity:1,y:0,scale:1,duration:1.65,stagger:.12,ease:'power2.out'},.22);
+        entrance.fromTo(loaderDescriptor,{opacity:0,y:8},{opacity:1,y:0,duration:.65,ease:'power2.out'},2.03);
+        entrance.fromTo(loaderTagline,{opacity:0,y:8},{opacity:1,y:0,duration:.70,ease:'power2.out'},2.24);
       });
-
-      const tl = gsap.timeline({ onComplete: releaseScrollLock });
-
-      // UNIQUE flies to hero title position
-      if (huRect) {
-        tl.to(plUnique, {
-          x: huRect.left - uRect.left,
-          y: huRect.top  - uRect.top,
-          scaleX: huRect.width  / uRect.width,
-          scaleY: huRect.height / uRect.height,
-          transformOrigin: 'top left',
-          duration: 0.75, ease: 'power3.inOut'
-        }, 0);
-      }
-
-      // TOUCH flies to hero title position
-      if (htRect) {
-        tl.to(plTouch, {
-          x: htRect.left - tRect.left,
-          y: htRect.top  - tRect.top,
-          scaleX: htRect.width  / tRect.width,
-          scaleY: htRect.height / tRect.height,
-          transformOrigin: 'top left',
-          duration: 0.75, ease: 'power3.inOut'
-        }, 0.04);
-      }
-
-      // Ellipse: circle → hero card border shape
-      tl.to(plEllipse, {
-        left:   hcRect.left,  top:    hcRect.top,
-        width:  hcRect.width, height: hcRect.height,
-        borderRadius: '16px',
-        borderColor:  'rgba(212,175,55,0.5)',
-        boxShadow:    '0 0 20px rgba(212,175,55,0.5)',
-        duration: 0.7, ease: 'power2.inOut'
-      }, 0.1);
-
-      // Crossfade: preloader words fade out — hero words already visible behind overlay
-      tl.to([plUnique, plTouch], {
-        opacity: 0, duration: 0.22, ease: 'none'
-      }, 0.52);
-
-      // Preloader overlay fades out revealing hero behind it
-      tl.to(preloader, {
-        opacity: 0, duration: 0.55, ease: 'power2.inOut'
-      }, 0.47);
-
-      // pl-ellipse fades with the preloader overlay — no lingering
-      tl.to(plEllipse, {
-        opacity: 0, duration: 0.55, ease: 'power2.inOut'
-      }, 0.47);
     }
+    const artReady=Promise.all([
+      fontsReady,
+      import('./butterfly-preloader.js?v=pointed-wings').then(module=>module.createButterfly(host,{reduced:motion.matches})).catch(()=>{host.dataset.renderer='unavailable';return null;})
+    ]).then(([,scene])=>startEntrance(scene));
+
+    const mediaReady=new Promise(resolve=>{
+      const video=document.getElementById('vmVideo');
+      const background=hero.querySelector('.hero-bg video');
+      [video,background].forEach(media=>media?.play().catch(()=>{}));
+      const poster=new Image();poster.src='brand_assets/herobg-.webp';
+      const posterReady=poster.decode().catch(()=>{});
+      const videoReady=new Promise(done=>{
+        if(!video||video.readyState>=2){done();return;}
+        const finish=()=>{
+          clearTimeout(readyTimer);
+          for(const event of ['loadeddata','canplay','error'])video.removeEventListener(event,finish);
+          done();
+        };
+        for(const event of ['loadeddata','canplay','error'])video.addEventListener(event,finish);
+        readyTimer=setTimeout(finish,6000);
+      });
+      Promise.race([Promise.all([posterReady,videoReady]),delay(6000)]).then(resolve);
+    });
+    function reveal() {
+      if(unlocked||exiting)return;
+      exiting=true;entrance?.kill();
+      try {
+        prepareHero();
+        if(motion.matches){
+          gsap.set(revealing,{opacity:1});gsap.set(rising,{y:0});
+          exitTimeline=gsap.to(preloader,{opacity:0,duration:.35,ease:'power2.inOut',onComplete:releaseScrollLock});
+          return;
+        }
+        gsap.set(revealing,{opacity:0});
+        preloader.dataset.phase='opening';
+        exitTimeline=gsap.timeline({onComplete:releaseScrollLock});
+        // A final inhale leads the burst. The words and crystals then share
+        // exactly the same eased progress, including across viewport resizes.
+        if(sculpture)exitTimeline.to(sculpture.state,{gather:1,release:1,duration:.42,ease:'power2.inOut'},0);
+        exitTimeline.to(inks,{opacity:1,y:0,scale:1,duration:.42,ease:'power2.out'},0);
+        exitTimeline.to([loaderDescriptor,loaderTagline],{opacity:0,y:-6,duration:.28,ease:'power2.in'},.08);
+        exitTimeline.add(()=>{preloader.dataset.phase='burst';},.42);
+        exitTimeline.to(flight,{progress:1,duration:1.60,ease:'power3.inOut',onUpdate:placeWords},.42);
+        exitTimeline.to(veil,{opacity:0,duration:1.2,ease:'power2.inOut'},.65);
+        // A seamless same-size swap: the real hero name owns the next frame.
+        exitTimeline.set(sources,{opacity:1},2.02);
+        exitTimeline.set(copy,{opacity:0},2.02);
+        exitTimeline.add(()=>{preloader.dataset.phase='settling';},2.02);
+        exitTimeline.to(labels,{opacity:1,y:0,duration:.65,stagger:.09,ease:'power3.out'},2.04);
+        exitTimeline.to(tagline,{opacity:1,y:0,duration:.85,ease:'power3.out'},2.20);
+        exitTimeline.to(paragraph,{opacity:1,y:0,duration:.85,ease:'power3.out'},2.35);
+        exitTimeline.to(actions,{opacity:1,y:0,duration:.80,ease:'power3.out'},2.50);
+        exitTimeline.to([badge,...nav],{opacity:1,duration:.65,ease:'power2.out'},2.55);
+      } catch {releaseScrollLock();}
+    }
+    Promise.all([fontsReady,mediaReady,Promise.race([artReady,delay(9000)]),delay(motion.matches?200:2800)]).then(reveal);
   })();
   // ── End Preloader ──────────────────────────────────────────────────────────
 
@@ -5825,9 +5745,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // rebuild keeps them; a page load starts over.
     //   _coursesRevealedOnce  — the release has committed at least once.
     //   _coursesRoundTripDone — ...and a close has since landed back on
-    //                           #reviews. From here on both directions use the
-    //                           short versions, so the full cinematic (caption
-    //                           stop included) plays exactly once each way.
+    //                           #reviews. Later forward reveals are shorter;
+    //                           reverse always keeps its caption stop.
     var _coursesRevealedOnce  = false;
     var _coursesRoundTripDone = false;
     // The graded reverse path's own three timelines. All play FORWARD — see
@@ -5844,6 +5763,7 @@ document.addEventListener("DOMContentLoaded", () => {
     var _reviewsLockTouchMoveHandler  = null;
     var _reviewsLockKeydownHandler    = null;
     function initReviewsReveal() {
+      landingInput.cancel();
       if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
       if (_reviewsRevealST) { _reviewsRevealST.kill(); _reviewsRevealST = null; }
       if (_reviewsRfgST)    { _reviewsRfgST.kill();    _reviewsRfgST    = null; }
@@ -5954,6 +5874,11 @@ document.addEventListener("DOMContentLoaded", () => {
       let rfgStreamDone   = false;
       let _rfgResetStream = null;
       let _rfgFeedScroll  = null;
+      let rfgPausedForLanding=false,reviewsAwaitingGesture=false;
+      function resumeReviewsStream(){
+        if(!reviewsAwaitingGesture)return;
+        reviewsAwaitingGesture=false;rfgPausedForLanding=false;
+      }
 
       // Which of the two grid-stacked captions the hold is currently showing.
       // The forward path only ever shows #reviewsFadeoutCaption; the graded
@@ -5980,6 +5905,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // all persist otherwise, so a scroll-up-then-down replay would start
       // from an already-lit state instead of a dark one.
       function resetCornerFrame() {
+        gsap.set('#reviewsFadeOut',{pointerEvents:'none'});
         if (cornerFrame) gsap.set(cornerFrame, { opacity: 0, borderRadius: 0, boxShadow: '0 0 0px rgba(212,175,55,0)' });
         // The release overlay's caption belongs to the same dark rest state as
         // the frame. overlayTL's own reverse normally returns it, but this
@@ -6181,7 +6107,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // forever once this timeline finishes (confirmed live: with only the
       // onUpdate check, the hold never released — no scroll event ever came
       // in to trigger the check that would've cleared it).
-      overlayTL.eventCallback('onComplete', function () { scrollLockActive = false; });
+      overlayTL.eventCallback('onComplete', function () { scrollLockActive = false; gsap.set('#reviewsFadeOut',{pointerEvents:'auto'}); landingInput.unlock('courses-intro'); });
       // Attached once, here, at construction — NOT inside hardReverseReset()
       // itself — so it can never be clobbered by the forward onComplete
       // wiring above (different event key, GSAP keeps them independent) and
@@ -6437,9 +6363,8 @@ document.addEventListener("DOMContentLoaded", () => {
         // ── The light turning on. Once the border has finished drawing itself
         // in, the glow blooms slightly past its resting value and settles
         // back — a filament warming rather than a switch flipping. This is
-        // the first glow anywhere in this sequence; the closest existing
-        // precedent is the preloader's own ellipse->hero-card FLIP, which
-        // lands on this exact `0 0 20px rgba(212,175,55,0.5)` pair.
+        // the first glow anywhere in this sequence; it lands on the hero
+        // card's exact `0 0 20px rgba(212,175,55,0.5)` pair.
         // Deliberately on the CONTAINER, never on .corner-mark — that rule
         // carries an explicit box-shadow:none because a shadow blooms a 28px
         // mark with a 2px stroke into a filled blob. The container has no
@@ -6768,22 +6693,6 @@ document.addEventListener("DOMContentLoaded", () => {
       // nothing this touches is on screen.
       unwindTL.call(setCoursesHidden, null, 1.10);
 
-      // The short close's branch point (see quickCloseToReviews()). By here
-      // the content is out, the stage is black, the edge bars are back in
-      // the corners and the glow is off — i.e. four bare brackets on the
-      // card's rect. Instead of shrinking onto "Hear It From Them", the quick
-      // close stops here and lets exitTL implode those brackets straight to
-      // the centre and bring #reviews back. A no-op on the full close.
-      let quickClose = false;
-      unwindTL.call(function () {
-        if (!quickClose) return;
-        quickClose = false;
-        unwindTL.pause();
-        unwindTL.eventCallback('onComplete', null);
-        setCoursesHidden();
-        playExit();
-      }, null, UNWIND_SHRINK_AT - 0.001);
-
       // Lands just before the shrink finishes, so the text arrives INTO a
       // frame that's still settling rather than after it has stopped.
       unwindTL.fromTo('#reviewsReverseCaption',
@@ -6975,9 +6884,9 @@ document.addEventListener("DOMContentLoaded", () => {
       // overlay forward and snapped it back, over and over, reading as it
       // "moving up and down a little" while revealing (confirmed live).
       // Actually preventing the scroll from happening (below) removes that
-      // round-trip entirely, so there's nothing left to snap back from. A
-      // genuine reverse gesture still escapes the hold immediately — see
-      // onLockedWheel/onLockedTouchMove/onLockedKeydown.
+      // round-trip entirely, so there's nothing left to snap back from.
+      // landingInput consumes both directions until the full visual
+      // beat lands, ahead of these section-specific handlers.
       let scrollLockActive = false;
 
       let lockedTouchStartY = null;
@@ -7014,6 +6923,8 @@ document.addEventListener("DOMContentLoaded", () => {
         return true;
       }
       _reviewsLockWheelHandler = function (e) {
+        if(landingInput.holding)return;
+        if(e.deltaY>0)resumeReviewsStream();
         if (e.deltaY < 0) {
           var px = e.deltaMode === 1 ? -e.deltaY * 16 : e.deltaMode === 2 ? -e.deltaY * window.innerHeight : -e.deltaY;
           if (holdCoursesBoundary(e, px)) return;
@@ -7027,6 +6938,8 @@ document.addEventListener("DOMContentLoaded", () => {
         lockedTouchStartY = e.touches[0].clientY;
       };
       _reviewsLockTouchMoveHandler = function (e) {
+        if(landingInput.holding)return;
+        if(lockedTouchStartY!==null&&e.touches[0].clientY<lockedTouchStartY-2)resumeReviewsStream();
         if (lockedTouchStartY !== null) {
           var pull = e.touches[0].clientY - lockedTouchStartY; // finger moving down = scrolling up
           if (pull > 0 && holdCoursesBoundary(e, pull)) return;
@@ -7042,6 +6955,8 @@ document.addEventListener("DOMContentLoaded", () => {
         e.preventDefault();
       };
       _reviewsLockKeydownHandler = function (e) {
+        if(landingInput.holding)return;
+        if(['ArrowDown','PageDown','End',' ','Spacebar'].includes(e.key))resumeReviewsStream();
         if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'Home') {
           var t = e.target;
           var editing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
@@ -7105,8 +7020,8 @@ document.addEventListener("DOMContentLoaded", () => {
       // not a bug — deliberately not deduped further than that.
       //
       // `landing` says WHICH rest state this close is arriving at:
-      //   'idle' — all the way back to step 0, streaming cards. Every
-      //            pre-existing caller means this.
+      //   'idle' — back to step 0, with cards parked until a new gesture.
+      //   undefined — the hard reset after leaving the pin's range.
       //   'hold' — the graded unwind's intermediate stop: step 1's held
       //            state, with the reverse caption and the corner frame
       //            still lit on screen. Mirrors initServicesReveal()'s own
@@ -7130,13 +7045,9 @@ document.addEventListener("DOMContentLoaded", () => {
         // exactly the callers that pass no landing at all (overlayTL's
         // onReverseComplete, hardReverseReset()'s own two): those skip both
         // graded timelines, so nothing else has reseeded on their behalf.
-        //   • 'idle' (exitToReviews) must NOT reseed here. exitTL already did,
-        //     on its own frame one, while the panel still covered the cards —
-        //     and by the time this runs the stream has been visibly rising for
-        //     ~0.35s. Measured exactly that: cards rose out of the bottom edge
-        //     and then snapped back down to it, and because the reseed also
-        //     clears rfgStreamDone the user had to replay the whole stream twice over
-        //     before the transition would open again.
+        //   • 'idle' (exitToReviews) must NOT reseed here. exitTL already did
+        //     on its first frame, behind the panel. The card clock stays
+        //     paused through the reveal and waits for a fresh gesture.
         //   • 'hold' must not either: the panel is fully opaque over the cards
         //     there, and exitTL will reseed if the user continues back.
         if (landing === undefined && _rfgResetStream) _rfgResetStream();
@@ -7197,6 +7108,15 @@ document.addEventListener("DOMContentLoaded", () => {
         } else {
           lockY = null;
         }
+        if(landing==='idle'){rfgPausedForLanding=true;reviewsAwaitingGesture=true;}
+        else if(!toHold){rfgPausedForLanding=false;reviewsAwaitingGesture=false;}
+        // The next gesture must count from this landing, including a wheel
+        // that arrives as one event. Leaving prevRaw null drops that entire
+        // first movement and makes the settled caption feel unresponsive.
+        prevRaw = window.scrollY;
+        gsap.set('#reviewsFadeOut',{pointerEvents:toHold?'auto':'none'});
+        landingInput.reanchor();
+        landingInput.unlock(toHold?'reviews-caption':landing==='idle'?'reviews-reveal':'reviews-reset');
       }
 
       // Animated reverse — overlayTL/releaseTL now play a smooth, boosted
@@ -7210,11 +7130,10 @@ document.addEventListener("DOMContentLoaded", () => {
       // courses repositioning, the committed-end restore) are deferred to
       // reviewsSettleAfterReverse() above, via onReverseComplete, rather
       // than firing synchronously here — see that function's own comment.
-      // #reviews itself and its card-stream are untouched here — they're
-      // independent (the card-stream ticker keeps running through this
-      // whole close, which is fine: cards fading out underneath don't need
-      // to stop moving to fade correctly).
+      // The graded return pauses its card clock; the hard landing below
+      // resets that clock before handing the stream back to scrolling.
       function hardReverseReset() {
+        if(landingInput.locked)return;
         // A graded close already running is the one case where this must NOT
         // bail on _reviewsReversing: this is the hard path precisely because
         // scroll has left the pinned viewport the graded animation is being
@@ -7236,7 +7155,6 @@ document.addEventListener("DOMContentLoaded", () => {
         // captions wherever it stopped. overlayTL/releaseTL's own reverse
         // below can't unwind values they never wrote, so snap the whole
         // overlay back to its dark rest state directly.
-        quickClose = false;
         if (interruptingGraded) { unwindTL.progress(0, true); exitTL.progress(0, true); captionSwapTL.progress(0, true); resetCornerFrame(); }
         // #courses' tiny reverse-only pin has to go NOW, synchronously,
         // before anything can refresh. Two reasons: reviewsSettleAfterReverse()
@@ -7255,6 +7173,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // is nothing to animate and no onReverseComplete will fire, so the
         // deferred settle work has to be invoked directly.
         var willAnimate = overlayTL.progress() > 0 || quickOverlayTL.progress() > 0 || releaseTL.progress() > 0;
+        if(willAnimate)landingInput.lock('reviews-reset',{onTimeout:()=>reviewsSettleAfterReverse()});
         overlayTL.timeScale(1.5).reverse();
         quickOverlayTL.timeScale(1.5).reverse();
         releaseTL.timeScale(2.0).reverse();
@@ -7315,6 +7234,8 @@ document.addEventListener("DOMContentLoaded", () => {
       // and the ~10-viewport spacer re-growth still happens where it always
       // did — at the very end, behind an opaque panel.
       function beginGradedReverse() {
+        landingInput.lock('reviews-caption',{onTimeout:()=>{unwindTL.progress(1,true);reviewsSettleAfterReverse('hold');}});
+        rfgPausedForLanding=true;reviewsAwaitingGesture=false;
         _reviewsReversing = true;
         // Synchronously, before anything can refresh — see hardReverseReset()'s
         // own comment for both reasons (a live 4px anticipatePin pin being
@@ -7368,6 +7289,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (Math.abs(window.scrollY - atY) > 1) window.scrollTo(0, atY);
           positionCoursesForRelease();
         }
+        landingInput.reanchor();
       }
 
       // Reverse gesture 1 — #courses back to the caption hold.
@@ -7404,7 +7326,6 @@ document.addEventListener("DOMContentLoaded", () => {
         // otherwise shrink toward a rect measured in a previous layout.
         unwindTL.invalidate();
         unwindTL.eventCallback('onComplete', function () { reviewsSettleAfterReverse('hold'); });
-        quickClose = false;
         unwindTL.timeScale(1).play(0);
         armGradedFailsafe(unwindTL, 'hold');
       }
@@ -7418,9 +7339,9 @@ document.addEventListener("DOMContentLoaded", () => {
         playExit();
       }
 
-      // Everything exitToReviews() does after taking the screen — shared with
-      // the quick close, which reaches it part-way through unwindTL.
+      // The caption hold's return to Reviews always plays in full.
       function playExit() {
+        landingInput.lock('reviews-reveal',{onTimeout:()=>exitTL.progress(1)});
         step = STEP_CLOSING; // see unwindToCaption() — the settle sets the real landing
         lockY = null;
         exitTL.invalidate();
@@ -7450,31 +7371,6 @@ document.addEventListener("DOMContentLoaded", () => {
         armGradedFailsafe(exitTL, 'idle');
       }
 
-      // The short close, once the full cinematic has played both ways (see
-      // _coursesRoundTripDone): #courses straight back to #reviews in ONE
-      // gesture, no caption stop. First half of unwindTL, sped up, then
-      // exitTL from the branch point above.
-      const QUICK_UNWIND_SCALE = 1.5;
-      function quickCloseToReviews() {
-        beginGradedReverse();
-        step = STEP_CLOSING;
-        quickClose = true;
-        unwindTL.invalidate();
-        unwindTL.eventCallback('onComplete', null);
-        unwindTL.timeScale(QUICK_UNWIND_SCALE).play(0);
-        // Covers the unwind half only; playExit() re-arms for its own half.
-        clearTimeout(_reviewsReverseFailsafe);
-        _reviewsReverseFailsafe = setTimeout(function () {
-          _reviewsReverseFailsafe = null;
-          if (_reviewsReversing && quickClose) {
-            quickClose = false;
-            unwindTL.pause();
-            setCoursesHidden();
-            playExit();
-          }
-        }, Math.ceil(UNWIND_SHRINK_AT / QUICK_UNWIND_SCALE * 1000) + 500);
-      }
-
       // Single entry point for every GRADED reverse gesture — one beat
       // undone per gesture, the way initServicesReveal() splits
       // resetToRevealHeld() from resetToIdle(). Callers don't need to know
@@ -7483,7 +7379,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // One gesture, one close — the same re-entry guard hardReverseReset()
         // uses, and for the same reason: the scroll-lock's wheel handler
         // fires on every qualifying event while locked.
-        if (_reviewsReversing) return;
+        if (landingInput.locked || _reviewsReversing) return;
         // Nothing happens while any forward autoplay is still in flight —
         // the user's "no skipping while loading" rule: the beat has to land
         // before any reverse (graded or hard) is honoured. The scroll-lock
@@ -7493,7 +7389,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // here during autoplay is simply dropped; the user can scroll back
         // the moment the beat finishes and the HELD branch below picks it up.
         if (overlayTL.isActive() || quickOverlayTL.isActive() || releaseTL.isActive() || captionSwapTL.isActive()) return;
-        if (step === 2 || committed) { if (_coursesRoundTripDone) quickCloseToReviews(); else unwindToCaption(); return; }
+        if (step === 2 || committed) { unwindToCaption(); return; }
         if (step === 1) { exitToReviews(); return; }
       }
 
@@ -7502,6 +7398,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // timeScale: 1 for the first reveal, QUICK_RELEASE_SCALE for the
       // short re-reveal (see startQuickRelease()).
       function startRelease(atY, timeScale) {
+        landingInput.lock('courses-reveal',{onTimeout:()=>{releaseTL.progress(1);released=true;commitRelease();}});
         step = 2;
         lockY = atY;
         scrollLockActive = true;
@@ -7531,13 +7428,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // The short re-reveal (see _coursesRoundTripDone): quickOverlayTL's
       // wipe + corner pop, then straight into the release, sped up — no
-      // caption, no hold, no second gesture. Enters step 2 immediately so
-      // step 2's own mid-autoplay clamp (releaseTL.progress() < 1) holds
-      // scroll and routes a reverse gesture to hardReverseReset(), which
-      // rewinds quickOverlayTL with the rest. #courses is only positioned
+      // caption, no hold, no second gesture. Enters step 2 immediately and
+      // keeps landingInput locked through both timelines and the commit.
+      // #courses is only positioned
       // inside startRelease(), so none of it can show over #reviews early.
       const QUICK_RELEASE_SCALE = 1.8;
       function startQuickRelease(atY) {
+        landingInput.lock('courses-reveal',{onTimeout:()=>quickOverlayTL.progress(1)});
         step = 2;
         lockY = atY;
         scrollLockActive = true;
@@ -7570,7 +7467,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // progress≈1 math already satisfied at the position the user is
       // already at, so there's nothing to visually reconcile.
       function commitRelease() {
-        if (step !== 2 || committed || _reviewsRevealST !== thisST) return;
+        if (step !== 2 || !released || releaseTL.progress()<1 || committed || _reviewsRevealST !== thisST) return;
         var releasedAtScroll = _reviewsRevealST.scroll();
         committed = true;
         _coursesRevealedOnce = true;
@@ -7606,6 +7503,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (Math.abs(window.scrollY - releasedAtScroll) > 1) window.scrollTo(0, releasedAtScroll);
           lastScrollY = window.scrollY;
           reviewsRevealActive = false;
+          landingInput.unlock('courses-reveal');
         });
       }
 
@@ -7632,7 +7530,7 @@ document.addEventListener("DOMContentLoaded", () => {
           // longer on screen. hardReverseReset() interrupts one that's
           // already mid-flight — see its own comment.
           onLeaveBack: () => {
-            if (step === 1 || step === 2 || committed || _reviewsReversing) hardReverseReset();
+            if (!landingInput.holding && (step === 1 || step === 2 || committed || _reviewsReversing)) hardReverseReset();
           },
           onUpdate: function (self) {
             // ScrollTrigger.refresh() fires onUpdate synthetically while
@@ -7649,6 +7547,10 @@ document.addEventListener("DOMContentLoaded", () => {
             // overlay on banked forward travel.
             if (_reviewsReversing) return;
             var raw = self.scroll();
+            if(landingInput.holding){
+              if(Math.abs(raw-landingInput.scrollY)>.5)self.scroll(landingInput.scrollY);
+              prevRaw=landingInput.scrollY;reverseAccum=forwardAccum=0;return;
+            }
             // Rolling consecutive-reverse accumulator — resets to 0 on
             // every forward-or-flat tick, so jitter interleaved with real
             // forward momentum never survives long enough to misfire,
@@ -7712,6 +7614,7 @@ document.addEventListener("DOMContentLoaded", () => {
               // the stream's own ticker so it gets exactly the travel this
               // function has already vetted — and so the clamp below can keep
               // feeding it while refusing to apply that travel to the page.
+              if(fwd&&reviewsAwaitingGesture&&raw>self.start+8)resumeReviewsStream();
               if (fwd && _rfgFeedScroll) _rfgFeedScroll(fwd);
               // Extra safety check alongside the distance threshold: confirm
               // #reviews' own text reveal (now part of #services' handoff
@@ -7791,13 +7694,17 @@ document.addEventListener("DOMContentLoaded", () => {
                 // rects measured in the previous layout — wrong after any
                 // resize, orientation change or mobile toolbar collapse.
                 if (_coursesRoundTripDone) { startQuickRelease(raw); return; }
+                landingInput.lock('courses-intro',{onTimeout:()=>overlayTL.progress(1)});
                 overlayTL.invalidate().timeScale(1).play(0); // timeScale reset here, not in onReverseComplete
               }
               return;
             }
 
             if (step === 1) {
-              if (overlayTL.progress() < 1) {
+              // A repeat visit uses quickOverlayTL, so overlayTL may still
+              // be parked at zero when unwindTL has fully shown the reverse
+              // caption. That completed hold must accept the next gesture.
+              if (!captionIsReverse && overlayTL.progress() < 1) {
                 // Hard-locked while the reveal is actually autoplaying —
                 // scroll clamped at lockY in both directions, accumulators
                 // zeroed so attempted gestures are dropped rather than
@@ -7846,6 +7753,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 if (captionIsReverse) {
                   lockY = raw;
                   scrollLockActive = true;
+                  landingInput.lock('courses-intro',{onTimeout:()=>captionSwapTL.progress(1)});
                   captionSwapTL.invalidate();
                   captionSwapTL.eventCallback('onComplete', function () { startRelease(lockY); });
                   captionSwapTL.play(0);
@@ -7869,8 +7777,8 @@ document.addEventListener("DOMContentLoaded", () => {
               }
               // Release finished playing. Stay hard-locked (same clamp as
               // the mid-autoplay branch above) until commitRelease() itself
-              // clears scrollLockActive — a genuine reverse still escapes
-              // instantly, but ordinary scroll input can no longer move real
+              // clears scrollLockActive. Input stays blocked in both
+              // directions, so no scroll can move real
               // scrollY out from under the pending commit while deferring
               // for it to go idle (scrollend, or SETTLE_MS of no further
               // ticks) — see commitRelease(). The escape is the GRADED one:
@@ -8157,7 +8065,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // what left the NEXT reveal fading in on cards frozen mid-loop.
             // (_rfgResetStream re-seeds on the way back regardless; this just
             // stops the clock and 17 per-frame writes from running unseen.)
-            if (committed || step === 2) return;
+            if (committed || step === 2 || rfgPausedForLanding) return;
 
             // Drift plus a damped bite out of whatever scroll has banked, the
             // sum capped so no single frame can jump the stream. Both terms
@@ -8229,6 +8137,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // pattern below. Same for reduced-motion visitors, who run the same
     // step machine.
     window._teardownReviewsReveal = function () {
+      landingInput.cancel();
       if (_reviewsRevealST) { _reviewsRevealST.kill(); _reviewsRevealST = null; }
       if (_coursesRevealST) { _coursesRevealST.kill(); _coursesRevealST = null; }
       if (_reviewsRfgST)    { _reviewsRfgST.kill();    _reviewsRfgST    = null; }
@@ -8298,7 +8207,7 @@ document.addEventListener("DOMContentLoaded", () => {
       gsap.set(['#reviewsFadeoutCaption', '#reviewsReverseCaption'], { clearProps: 'transform,opacity,filter,visibility' });
       // Reduced motion drives the panel by opacity (see overlayTL), and its
       // edge bars by opacity too — hand both back to the stylesheet.
-      gsap.set('#reviewsFadeOut', { clearProps: window.REDUCED_MOTION ? '--rfo-edge,opacity' : '--rfo-edge' });
+      gsap.set('#reviewsFadeOut', { clearProps: window.REDUCED_MOTION ? '--rfo-edge,opacity' : '--rfo-edge', pointerEvents:'none' });
       if (window.REDUCED_MOTION) gsap.set('#cornerFrame .corner-edge', { clearProps: 'opacity' });
       // The card stream. Removing its ticker above stops the clock but leaves
       // every card's inline `y` wherever it last painted — so scrolling back
@@ -8573,7 +8482,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const location  = document.querySelector('.footer-location');
   if (!unique || !touch) return;
 
-  // Beauty Salon tag + Curaçao line stay hidden until the UNIQUE/TOUCH
+  // Beauty & Wellness tag + Curaçao line stay hidden until the UNIQUE/TOUCH
   // slide-in finishes (0.9s, +0.08s delay on TOUCH — see .revealed rules).
   const subEls = [beautyTag, location].filter(Boolean);
   if (subEls.length && typeof gsap !== 'undefined') gsap.set(subEls, rmVars({ opacity: 0, y: 16 }));

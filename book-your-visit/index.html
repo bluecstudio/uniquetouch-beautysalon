@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unique Touch Beauty Salon — Find Your Service</title>
-  <meta name="description" content="Find the treatment that's right for you at Unique Touch Beauty Salon in Curaçao. See the time, the price and what to expect, then book your moment.">
+  <title>Unique Touch Beauty &amp; Wellness — Find Your Service</title>
+  <meta name="description" content="Find the treatment that's right for you at Unique Touch Beauty &amp; Wellness in Curaçao. See the time, the price and what to expect, then book your moment.">
   <link rel="canonical" href="https://uniquetouch.beauty/book-your-visit/">
   <meta name="theme-color" content="#0A0906">
   <!-- Link previews (WhatsApp, iMessage, Instagram, Facebook, X) -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Unique Touch Beauty Salon">
+  <meta property="og:site_name" content="Unique Touch Beauty &amp; Wellness">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Unique Touch Beauty Salon — Find Your Service">
+  <meta property="og:title" content="Unique Touch Beauty &amp; Wellness — Find Your Service">
   <meta property="og:description" content="Find the treatment that's right for you. See the time, the price and what to expect, then book your moment.">
   <meta property="og:url" content="https://uniquetouch.beauty/book-your-visit/">
   <meta property="og:image" content="https://uniquetouch.beauty/brand_assets/og-share-v3.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Unique Touch Beauty Salon logo: gold UT monogram with a butterfly on a soft cream background">
+  <meta property="og:image:alt" content="The Unique Touch Beauty &amp; Wellness logo: gold UT monogram with a butterfly on a soft cream background">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="/brand_assets/favicon-192.png">
   <link rel="apple-touch-icon" href="/brand_assets/favicon-192.png">
@@ -633,9 +633,22 @@
       line-height: 1.65; color: rgba(244,237,214,0.72); margin-bottom: 1.4rem;
     }
     .d-book-anchor { display:flex; justify-content:center; }
+    .d-book-action {
+      display:grid; gap:14px; width:min(100%,360px); padding:16px 18px;
+      border:1px solid rgba(201,168,76,.26); border-radius:18px;
+      background:rgba(201,168,76,.045); text-align:left; pointer-events:auto;
+    }
+    .d-book-choice { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; }
+    .d-book-choice-copy { display:grid; gap:5px; min-width:0; }
+    .d-book-choice-label { font-size:10px; font-weight:400; color:rgba(244,237,214,.52); }
+    .d-book-choice-name { font-size:14px; font-weight:600; line-height:1.4; color:var(--white); }
+    .d-book-choice-time { font-size:11px; font-weight:400; color:rgba(244,237,214,.64); }
+    .d-book-choice-price { display:flex; align-items:baseline; gap:5px; white-space:nowrap; font-size:24px; font-weight:600; color:var(--gold-light); }
+    .d-book-choice-price small { font-size:10px; font-weight:500; letter-spacing:.03em; }
+    .d-book-action .btn-gold { width:100%; min-height:42px; }
     .d-booking-dock:empty { display:none; }
     @media (max-width:767px) {
-      #detail .detail-content { padding-bottom:calc(120px + env(safe-area-inset-bottom)); }
+      #detail .detail-content { padding-bottom:var(--booking-space,calc(230px + env(safe-area-inset-bottom))); }
       .d-booking-dock:not(:empty) {
         position:fixed; z-index:8; left:0; right:0; bottom:0;
         display:flex; justify-content:center;
@@ -644,6 +657,8 @@
         pointer-events:none;
       }
       .d-booking-dock .btn-gold { min-height:44px; pointer-events:auto; }
+      .d-booking-dock .d-book-action { padding:12px 16px; gap:12px; background:rgba(22,19,16,.94); }
+      .d-booking-dock .d-book-choice-price { font-size:23px; }
     }
 
     /* detail image (right anchor) — pinned to viewport on desktop, in-flow on mobile */
@@ -878,7 +893,7 @@
 
 <!-- ═══════════ EXPERIENCE ═══════════ -->
   <section id="experience" aria-label="Service experience" tabindex="-1">
-    <h1 class="sr-only">Find your treatment at Unique Touch Beauty Salon</h1>
+    <h1 class="sr-only">Find your treatment at Unique Touch Beauty &amp; Wellness</h1>
     <p class="sr-only">Browse treatments with the arrow keys, then press Enter to open one.</p>
     <p class="sr-only" id="reelStatus" aria-live="polite"></p>
     <div class="chrome-counter" data-chrome>
@@ -1622,7 +1637,13 @@
          <div class="d-booking" data-detail-reveal>
            <h4>Your Moment Awaits</h4>
            <p><span style="display:block">You've found the treatment that's right for you.</span><span style="display:block">Now choose a time that works for your schedule and we'll take care of the rest.</span></p>
-           <div class="d-book-anchor" id="dBookAnchor"><button class="btn-gold" id="dBook"><span class="btn-arrow">${ARROW}</span><span class="btn-label"><span class="word-swap"><span class="word-swap-mono">Reserve</span><span class="word-swap-cinzel">Reserve</span></span> My Appointment</span></button></div>
+           <div class="d-book-anchor" id="dBookAnchor"><div class="d-book-action" id="dBookAction">
+             <div class="d-book-choice" id="dBookChoice" aria-live="polite" aria-atomic="true">
+               <span class="d-book-choice-copy"><span class="d-book-choice-label">Your selection</span><strong class="d-book-choice-name" id="dSelectedName">${t0.name}</strong><span class="d-book-choice-time" id="dSelectedDuration">${t0.dur}</span></span>
+               <strong class="d-book-choice-price"><span id="dSelectedPrice">${priceVal(t0.price)}</span><small>XCG</small></strong>
+             </div>
+             <button class="btn-gold" id="dBook" aria-describedby="dBookChoice"><span class="btn-arrow">${ARROW}</span><span class="btn-label"><span class="word-swap"><span class="word-swap-mono">Reserve</span><span class="word-swap-cinzel">Reserve</span></span> My Appointment</span></button>
+           </div></div>
          </div>
 
          <div class="d-homecare" id="dHomecare" data-detail-reveal hidden></div>
@@ -1683,6 +1704,8 @@
     // booking
     const dBook = detailEl.querySelector('#dBook');
     syncBookingPlacement();
+    bookingSizeObserver.disconnect();
+    bookingSizeObserver.observe(detailEl.querySelector('#dBookAction'));
     attachBtnSwap(dBook);
     dBook.addEventListener('click', () => openBooking(cat.name, cat.treatments[currentTreatment]));
     // close handlers
@@ -1700,11 +1723,17 @@
     }
   }
 
+  function syncBookingSpace() {
+    const content=detailEl.querySelector('.detail-content'),dock=detailEl.querySelector('#dBookingDock');
+    if(content&&dock&&innerWidth<768)content.style.setProperty('--booking-space',(Math.ceil(dock.getBoundingClientRect().height)+24)+'px');
+  }
+  const bookingSizeObserver=new ResizeObserver(syncBookingSpace);
   function syncBookingPlacement() {
-    const button = detailEl.querySelector('#dBook');
-    if (!button) return;
+    const action = detailEl.querySelector('#dBookAction');
+    if (!action) return;
     const host = detailEl.querySelector(innerWidth < 768 ? '#dBookingDock' : '#dBookAnchor');
-    if (button.parentElement !== host) host.append(button);
+    if (action.parentElement !== host) host.append(action);
+    syncBookingSpace();
   }
   window.addEventListener('resize', syncBookingPlacement);
 
@@ -1713,6 +1742,13 @@
     currentTreatment = ti;
     renderHomecareSuggestion(CATS[catIdx],ti);
     const t = CATS[catIdx].treatments[ti];
+    detailEl.querySelector('#dSelectedName').textContent=t.name;
+    detailEl.querySelector('#dSelectedDuration').textContent=t.dur;
+    detailEl.querySelector('#dSelectedPrice').textContent=priceVal(t.price);
+    const selection=detailEl.querySelector('#dBookChoice');
+    gsap.killTweensOf(selection);
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)gsap.fromTo(selection,{opacity:.55,y:4},{opacity:1,y:0,duration:.45,ease:'power3.out'});
+    syncBookingSpace();
     detailEl.querySelectorAll('.d-pill').forEach(p => p.classList.toggle('is-active', parseInt(p.dataset.ti, 10) === ti));
     const cells = [
       [detailEl.querySelector('#dDur'), t.dur],

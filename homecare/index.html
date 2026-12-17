@@ -1141,6 +1141,46 @@
       .arrival .arrival-intro { margin-top:10px; font-size:18px; }
       .arrival .arrival-actions { margin-top:14px; }
     }
+    /* The selected product and its next step share one purchase group. */
+    .detail-content .decision,.pickup-dock .decision {
+      display:grid; grid-template-columns:minmax(0,1fr); gap:12px;
+      width:min(100%,400px); margin:28px auto 0; padding:16px 18px;
+      border:1px solid rgba(201,168,76,.26); border-radius:18px;
+      background:rgba(201,168,76,.045); text-align:left; align-items:stretch;
+    }
+    .purchase-summary { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:14px; }
+    .purchase-price { display:grid; gap:5px; min-width:0; }
+    .purchase-price-label,.quantity-label { font-size:10px; line-height:1.4; color:var(--muted); font-weight:400; }
+    .purchase-price-value { display:flex; align-items:baseline; gap:5px; white-space:nowrap; font-size:26px; font-weight:600; line-height:1.2; color:var(--gold-light); }
+    .purchase-price-value small { font-size:10px; font-weight:500; letter-spacing:.03em; }
+    .purchase-price-value.is-pending { display:block; white-space:normal; font-size:16px; line-height:1.4; }
+    .purchase-quantity { display:grid; gap:5px; }
+    .quantity-stepper { display:flex; align-items:center; border:1px solid rgba(201,168,76,.32); border-radius:100px; }
+    .quantity-stepper button { flex:0 0 36px; width:36px; height:36px; padding:0; border:0; border-radius:50%; background:none; color:var(--cream); font-size:20px; }
+    .quantity-stepper button:hover:not(:disabled) { background:rgba(201,168,76,.16); color:var(--gold-light); }
+    .quantity-stepper button:active:not(:disabled) { transform:scale(.92); }
+    .quantity-stepper button:disabled { opacity:.28; cursor:default; }
+    .quantity-stepper button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+    .quantity-stepper input { width:32px; padding:0; text-align:center; background:none; border:0; color:var(--white); font:500 14px 'Montserrat',sans-serif; appearance:textfield; -moz-appearance:textfield; }
+    .quantity-stepper input::-webkit-inner-spin-button,.quantity-stepper input::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
+    .quantity-stepper input:focus-visible { outline:1px solid var(--gold); outline-offset:3px; border-radius:4px; }
+    .decision .btn-gold { width:100%; min-height:42px; }
+    .decision .decision-note { margin:0; text-align:center; color:var(--muted); font-size:10px; line-height:1.4; }
+    #reserveAmount { margin-top:10px; color:var(--gold-light); font-weight:500; }
+    @media (max-width:767px) {
+      [data-view="detail"] .stage { padding-bottom:var(--pickup-space,calc(220px + env(safe-area-inset-bottom))); }
+      .pickup-dock:not([hidden]) { padding:20px 20px calc(16px + env(safe-area-inset-bottom)); }
+      .pickup-dock .decision { width:min(100%,360px); margin:0; padding:12px 14px; gap:10px; background:rgba(22,19,16,.94); pointer-events:auto; }
+      .pickup-dock .decision .btn-gold { min-height:44px; }
+      .quantity-stepper button { flex-basis:40px; width:40px; height:40px; }
+      .pickup-dock .decision .decision-note { white-space:normal; }
+    }
+    @media (max-width:359px) {
+      .purchase-summary { gap:12px; }
+      .purchase-price-value { font-size:22px; }
+      .quantity-stepper button { width:36px; flex-basis:36px; }
+      .quantity-stepper input { width:28px; }
+    }
   </style>
 </head>
 <body data-view="arrival">
@@ -1226,7 +1266,12 @@
           <button class="tab" id="tab-details" role="tab" aria-selected="false" aria-controls="tabPanel" tabindex="-1" data-tab="details">The details</button>
         </div>
         <div class="tab-panel" id="tabPanel" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></div>
-        <div class="decision" id="productDecision"><button class="btn-gold" id="reserveBtn"><span class="btn-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-label">Reserve for pickup</span></button><p class="decision-note">Salon pickup.<br> Price pending.</p></div>
+        <div class="decision" id="productDecision">
+          <div class="purchase-summary">
+            <div class="purchase-price" aria-live="polite" aria-atomic="true"><span class="purchase-price-label" id="productPriceLabel">Retail price</span><strong class="purchase-price-value is-pending" id="productPrice">Price to be confirmed</strong></div>
+            <div class="purchase-quantity"><label class="quantity-label" for="productQuantity">Quantity</label><div class="quantity-stepper"><button type="button" id="quantityMinus" aria-label="One fewer item" disabled>−</button><input type="number" id="productQuantity" aria-label="Quantity" min="1" max="99" step="1" value="1" inputmode="numeric"><button type="button" id="quantityPlus" aria-label="One more item">+</button></div></div>
+          </div>
+          <button class="btn-gold" id="reserveBtn" aria-describedby="productPriceLabel productPrice"><span class="btn-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="btn-label">Reserve for pickup</span></button><p class="decision-note" id="decisionNote">Salon pickup.</p></div>
         <button class="related" id="relatedProduct" hidden><span class="mini-image" id="relatedPhoto"></span><span><small id="relatedReason"></small><strong id="relatedName"></strong></span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></button>
       </section>
       </div>
@@ -1242,11 +1287,11 @@
     </main>
     <div class="pickup-dock" id="pickupDock" hidden></div>
     <footer>
-      <p class="preview-note">Design preview · Prices to be confirmed</p>
+      <p class="preview-note">Design preview · Example prices</p>
       <p class="partner-brands"><span>KLAPP</span><span>Starpil</span></p>
     </footer>
   </div>
-  <dialog id="reserveDialog" aria-labelledby="reserveTitle"><button class="dialog-close" data-close aria-label="Close reservation preview">✕</button><p class="small-label">A preview of your next step</p><h2 id="reserveTitle">Your care, set aside.</h2><p id="reserveProduct"></p><p style="margin-top:16px">This is a design preview. Reservations aren’t live yet. Final prices in XCG and salon availability will be confirmed before ordering opens.</p><button class="btn-gold" data-close><span class="btn-label">Back to your product</span></button></dialog>
+  <dialog id="reserveDialog" aria-labelledby="reserveTitle"><button class="dialog-close" data-close aria-label="Close reservation preview">✕</button><p class="small-label">A preview of your next step</p><h2 id="reserveTitle">Your care, set aside.</h2><p id="reserveProduct"></p><p id="reserveAmount"></p><p style="margin-top:16px">This is a design preview. Reservations aren’t live yet. The prices shown are examples. Final prices in XCG and salon availability will be confirmed before ordering opens.</p><button class="btn-gold" data-close><span class="btn-label">Back to your product</span></button></dialog>
   <p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script>
@@ -1259,11 +1304,11 @@
     },{once:true});
     // Public, illustrative catalogue only. No supplier costs, stock assumptions or staff protocols.
     const products = {
-      cream:{name:'Hyaluronic Triple Action Moisture Day + Night Cream',short:'Day + Night Cream',brand:'KLAPP',size:'50 ml',image:'generated/cream-product.webp',pixels:[1000,913,0,0,1000,913],summary:'A daily moment of moisture, morning and evening.',overview:['For your hydration routine','A moisturising cream for skin that needs more hydration. One familiar step to return to, morning and night.'],use:['Make room for a little care','Use as part of your morning and evening skincare routine. Follow the directions on your product packaging.'],details:['Hyaluronic care, by KLAPP','A 50 ml day and night cream from the Hyaluronic collection. See the manufacturer’s information for ingredients and suitability.'],source:'https://klapp-skincare.com/products/triple-action-moisture-day-night-cream',related:'mask',relatedReason:'For an occasional hydration ritual'},
-      mask:{name:'Hyaluronic Triple Action Moisture Sheet Mask',short:'Moisture Sheet Mask',brand:'KLAPP',size:'1 sheet',image:'generated/mask-product.webp',pixels:[844,1000,0,0,844,1000],summary:'A refreshing pause for your hydration routine.',overview:['When you want an extra moment','A hydrating sheet mask to complement your usual skincare. A different format for the same goal: caring for skin that needs moisture.'],use:['A pause in your routine','The manufacturer suggests use one to two times a week. Follow the application directions on the exact product packaging.'],details:['A single-sheet ritual','One sheet from KLAPP’s Hyaluronic collection. Review the manufacturer’s full information for ingredients and suitability.'],source:'https://klapp-skincare.com/products/triple-action-moisture-sheet-mask',related:'cream',relatedReason:'For your everyday hydration step'},
-      cleanser:{name:'Triple Action Cleansing Gel',short:'Cleansing Gel',brand:'KLAPP',size:'200 ml',image:'generated/cleanser-product.webp',pixels:[219,1000,0,0,219,1000],summary:'A fresh beginning for your morning and evening routine.',overview:['Start with a clean feeling','An oil-free cleansing gel, shown for your daily cleansing goal. KLAPP positions this formula for oily and blemish-prone skin.'],use:['The first step in your ritual','Lather with water, gently cleanse using circular movements, then rinse. Follow your product’s directions for morning and evening use.'],details:['Daily cleansing, by KLAPP','The 200 ml retail format. The manufacturer lists panthenol and allantoin among its key ingredients. Check the packaging for the full formula.'],source:'https://www.klapp-skincare.sg/products/triple-action-cleansing-gel',related:null},
-      waxcream:{name:'Starsoft Acid Cream',short:'Starsoft Acid Cream',brand:'STARPIL',size:'200 ml',image:'generated/waxcream-product.webp',pixels:[1000,812,0,0,1000,812],summary:'A considered finishing step for your waxing care.',overview:['Continue your post-wax care','A cream from Starpil’s Starsoft aftercare collection, shown for your post-wax care goal. Ask your beautician whether this format suits your routine.'],use:['Guidance that starts with you','Ask your beautician how to include this product in your aftercare. Follow the directions and precautions on your exact packaging.'],details:['Starsoft aftercare','The 200 ml cream format. Local packaging and suitability will be checked before sale. Consult the manufacturer’s product information for more detail.'],source:'https://www.starpilwax.com/products/starsoft-intensive-post-wax-cream-200ml',related:null},
-      emulsion:{name:'Starsoft Post Epil Emulsion',short:'Post Epil Emulsion',brand:'STARPIL',size:'200 ml',image:'generated/emulsion-product.webp',pixels:[279,1000,0,0,279,1000],summary:'A lotion format for your care after waxing.',overview:['A different aftercare texture','An emulsion from Starpil’s Starsoft collection, shown as an alternative format for your post-wax routine. Your beautician can help you choose.'],use:['Keep your aftercare personal','Ask your beautician about application and timing for your treatment. Follow the instructions and precautions on the product packaging.'],details:['Starsoft aftercare','The 200 ml emulsion format. Local packaging and suitability will be checked before sale. Consult the manufacturer’s information for more detail.'],source:'https://www.starpilwax.com/products/starsoft-post-wax-lotion-200ml',related:null}
+      cream:{priceXCG:95,priceIsExample:true,name:'Hyaluronic Triple Action Moisture Day + Night Cream',short:'Day + Night Cream',brand:'KLAPP',size:'50 ml',image:'generated/cream-product.webp',pixels:[1000,913,0,0,1000,913],summary:'A daily moment of moisture, morning and evening.',overview:['For your hydration routine','A moisturising cream for skin that needs more hydration. One familiar step to return to, morning and night.'],use:['Make room for a little care','Use as part of your morning and evening skincare routine. Follow the directions on your product packaging.'],details:['Hyaluronic care, by KLAPP','A 50 ml day and night cream from the Hyaluronic collection. See the manufacturer’s information for ingredients and suitability.'],source:'https://klapp-skincare.com/products/triple-action-moisture-day-night-cream',related:'mask',relatedReason:'For an occasional hydration ritual'},
+      mask:{priceXCG:18,priceIsExample:true,name:'Hyaluronic Triple Action Moisture Sheet Mask',short:'Moisture Sheet Mask',brand:'KLAPP',size:'1 sheet',image:'generated/mask-product.webp',pixels:[844,1000,0,0,844,1000],summary:'A refreshing pause for your hydration routine.',overview:['When you want an extra moment','A hydrating sheet mask to complement your usual skincare. A different format for the same goal: caring for skin that needs moisture.'],use:['A pause in your routine','The manufacturer suggests use one to two times a week. Follow the application directions on the exact product packaging.'],details:['A single-sheet ritual','One sheet from KLAPP’s Hyaluronic collection. Review the manufacturer’s full information for ingredients and suitability.'],source:'https://klapp-skincare.com/products/triple-action-moisture-sheet-mask',related:'cream',relatedReason:'For your everyday hydration step'},
+      cleanser:{priceXCG:65,priceIsExample:true,name:'Triple Action Cleansing Gel',short:'Cleansing Gel',brand:'KLAPP',size:'200 ml',image:'generated/cleanser-product.webp',pixels:[219,1000,0,0,219,1000],summary:'A fresh beginning for your morning and evening routine.',overview:['Start with a clean feeling','An oil-free cleansing gel, shown for your daily cleansing goal. KLAPP positions this formula for oily and blemish-prone skin.'],use:['The first step in your ritual','Lather with water, gently cleanse using circular movements, then rinse. Follow your product’s directions for morning and evening use.'],details:['Daily cleansing, by KLAPP','The 200 ml retail format. The manufacturer lists panthenol and allantoin among its key ingredients. Check the packaging for the full formula.'],source:'https://www.klapp-skincare.sg/products/triple-action-cleansing-gel',related:null},
+      waxcream:{priceXCG:48,priceIsExample:true,name:'Starsoft Acid Cream',short:'Starsoft Acid Cream',brand:'STARPIL',size:'200 ml',image:'generated/waxcream-product.webp',pixels:[1000,812,0,0,1000,812],summary:'A considered finishing step for your waxing care.',overview:['Continue your post-wax care','A cream from Starpil’s Starsoft aftercare collection, shown for your post-wax care goal. Ask your beautician whether this format suits your routine.'],use:['Guidance that starts with you','Ask your beautician how to include this product in your aftercare. Follow the directions and precautions on your exact packaging.'],details:['Starsoft aftercare','The 200 ml cream format. Local packaging and suitability will be checked before sale. Consult the manufacturer’s product information for more detail.'],source:'https://www.starpilwax.com/products/starsoft-intensive-post-wax-cream-200ml',related:null},
+      emulsion:{priceXCG:52,priceIsExample:true,name:'Starsoft Post Epil Emulsion',short:'Post Epil Emulsion',brand:'STARPIL',size:'200 ml',image:'generated/emulsion-product.webp',pixels:[279,1000,0,0,279,1000],summary:'A lotion format for your care after waxing.',overview:['A different aftercare texture','An emulsion from Starpil’s Starsoft collection, shown as an alternative format for your post-wax routine. Your beautician can help you choose.'],use:['Keep your aftercare personal','Ask your beautician about application and timing for your treatment. Follow the instructions and precautions on the product packaging.'],details:['Starsoft aftercare','The 200 ml emulsion format. Local packaging and suitability will be checked before sale. Consult the manufacturer’s information for more detail.'],source:'https://www.starpilwax.com/products/starsoft-post-wax-lotion-200ml',related:null}
     };
     const needs = {
       hydration:{title:'A little more hydration.',phrases:['A little more','hydration.'],description:'Care for skin that needs moisture. Choose the ritual that feels right for you.',products:['cream','mask']},
@@ -1271,6 +1316,7 @@
       explore:{title:'Explore your homecare.',phrases:['Explore your','homecare.'],description:'From a fresh start to aftercare. Take a closer look at the rituals that interest you.',products:['cleanser','cream','mask','waxcream','emulsion']},
       aftercare:{title:'Care, after your wax.',phrases:['Care, after','your wax.'],description:'Explore aftercare formats. Let your beautician help you find your next step.',products:['waxcream','emulsion']}
     };
+    const quantities=Object.fromEntries(Object.keys(products).map(id=>[id,1]));
     let state = {view:'arrival',need:'hydration',product:'cream',tab:'overview'};
     let animations = [], revision = 0, returnProduct = null, goalTimer = null;
     let requestedState={...state};
@@ -1305,6 +1351,32 @@
       const support=document.querySelector('.arrival-support');
       $('arrival').style.setProperty('--arrival-copy-height',support.getBoundingClientRect().height+'px');
     }
+    function syncPickupSpace(){
+      const dock=$('pickupDock');
+      if(!dock.hidden)document.querySelector('.stage').style.setProperty('--pickup-space',(Math.ceil(dock.getBoundingClientRect().height)+24)+'px');
+    }
+    new ResizeObserver(syncPickupSpace).observe($('productDecision'));
+    function formatProductPrice(value){return new Intl.NumberFormat('en',{minimumFractionDigits:2,maximumFractionDigits:2}).format(value)+' XCG';}
+    function syncDecision(){
+      const product=products[state.product],quantity=quantities[state.product];
+      const priced=typeof product.priceXCG==='number'&&Number.isFinite(product.priceXCG)&&product.priceXCG>=0;
+      $('productPriceLabel').textContent=product.priceIsExample?(quantity>1?'Example total':'Example price'):(quantity>1?'Total for '+quantity:'Retail price');
+      if(priced){
+        const amount=document.createElement('span'),currency=document.createElement('small');
+        amount.textContent=formatProductPrice(product.priceXCG*quantity).replace(' XCG','');currency.textContent='XCG';
+        $('productPrice').replaceChildren(amount,document.createTextNode(' '),currency);
+      }else $('productPrice').textContent='Price to be confirmed';
+      $('productPrice').classList.toggle('is-pending',!priced);
+      $('productQuantity').value=quantity;
+      $('quantityMinus').disabled=quantity===1;$('quantityPlus').disabled=quantity===99;
+      $('reserveBtn').querySelector('.btn-label').textContent=quantity>1?'Reserve '+quantity+' for pickup':'Reserve for pickup';
+      $('decisionNote').textContent=priced&&quantity>1?formatProductPrice(product.priceXCG)+' each · Salon pickup.':'Salon pickup.';
+      syncPickupSpace();
+    }
+    function setQuantity(value){
+      quantities[state.product]=Math.max(1,Math.min(99,Math.round(Number(value)||1)));
+      syncDecision();
+    }
     function syncPickupPlacement(){
       const mobile=innerWidth<768,decision=$('productDecision'),dock=$('pickupDock');
       const host=mobile?dock:$('detailContent');
@@ -1312,6 +1384,7 @@
         if(mobile)host.append(decision);else host.insertBefore(decision,$('relatedProduct'));
       }
       dock.hidden=!(mobile&&state.view==='detail');
+      syncPickupSpace();
     }
     function fitBrowseCopy(){
       const title=$('productTitle'),summary=$('productSummary');
@@ -1417,7 +1490,7 @@
       $('altName').textContent=products[next].short; $('alternative').setAttribute('aria-label','View '+products[next].name); mini($('altPhoto'),next,innerWidth<600?35:65,innerWidth<600?46:80);
       $('relatedProduct').hidden=!p.related;
       if (p.related) { $('relatedReason').textContent=p.relatedReason; $('relatedName').textContent=products[p.related].short; mini($('relatedPhoto'),p.related,innerWidth<600?22:32,innerWidth<600?27:37); }
-      panel();
+      panel();syncDecision();
       document.querySelectorAll('.goal-card').forEach(el=>el.classList.remove('is-selected'));
       document.querySelectorAll('[data-goal-photo]').forEach(el=>mini(el,el.dataset.goalPhoto,innerWidth<600?44:58,innerWidth<600?55:64));
       $('detailContent').inert=false;
@@ -1643,7 +1716,16 @@
       el.addEventListener('click',()=>selectTab(el.dataset.tab));
       el.addEventListener('keydown',e=>{const tabs=[...document.querySelectorAll('[data-tab]')],i=tabs.indexOf(el);let next;if(e.key==='ArrowRight')next=tabs[(i+1)%tabs.length];if(e.key==='ArrowLeft')next=tabs[(i-1+tabs.length)%tabs.length];if(e.key==='Home')next=tabs[0];if(e.key==='End')next=tabs.at(-1);if(next){e.preventDefault();next.click();next.focus();}});
     });
-    $('reserveBtn').addEventListener('click',()=>{$('reserveProduct').textContent=products[state.product].brand+' · '+products[state.product].name+' · '+products[state.product].size;$('reserveDialog').showModal();});
+    $('quantityMinus').addEventListener('click',()=>setQuantity(quantities[state.product]-1));
+    $('quantityPlus').addEventListener('click',()=>setQuantity(quantities[state.product]+1));
+    $('productQuantity').addEventListener('change',event=>setQuantity(event.target.value));
+    $('reserveBtn').addEventListener('click',()=>{
+      setQuantity($('productQuantity').value);
+      const product=products[state.product],quantity=quantities[state.product];
+      $('reserveProduct').textContent=quantity+' × '+product.brand+' · '+product.name+' · '+product.size;
+      $('reserveAmount').textContent=(product.priceIsExample?'Example total: ':'Total: ')+$('productPrice').textContent;
+      $('reserveDialog').showModal();
+    });
     document.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',()=>el.closest('dialog').close()));
     document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}}));
     addEventListener('popstate',()=>{returnProduct=null;navigate(urlState(),{historyMode:'none'});});

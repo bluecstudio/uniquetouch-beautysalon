@@ -4,21 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="format-detection" content="telephone=no">
-  <title>Unique Touch Beauty Salon — See The Work</title>
-  <meta name="description" content="Real sessions, real results. Watch the moments behind Unique Touch Beauty Salon in Curaçao, and see how your visit could feel.">
+  <title>Unique Touch Beauty &amp; Wellness — See The Work</title>
+  <meta name="description" content="Real sessions, real results. Watch the moments behind Unique Touch Beauty &amp; Wellness in Curaçao, and see how your visit could feel.">
   <link rel="canonical" href="https://uniquetouch.beauty/explore-experiences/">
   <meta name="theme-color" content="#0A0906">
   <!-- Link previews (WhatsApp, iMessage, Instagram, Facebook, X) -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Unique Touch Beauty Salon">
+  <meta property="og:site_name" content="Unique Touch Beauty &amp; Wellness">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Unique Touch Beauty Salon — See The Work">
+  <meta property="og:title" content="Unique Touch Beauty &amp; Wellness — See The Work">
   <meta property="og:description" content="Real sessions, real results. See how your visit could feel.">
   <meta property="og:url" content="https://uniquetouch.beauty/explore-experiences/">
   <meta property="og:image" content="https://uniquetouch.beauty/brand_assets/og-share-v3.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Unique Touch Beauty Salon logo: gold UT monogram with a butterfly on a soft cream background">
+  <meta property="og:image:alt" content="The Unique Touch Beauty &amp; Wellness logo: gold UT monogram with a butterfly on a soft cream background">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="/brand_assets/favicon-192.png">
   <link rel="apple-touch-icon" href="/brand_assets/favicon-192.png">
@@ -1037,10 +1037,10 @@
         text-align: center;
         gap: 0.2rem;
       }
-      /* display:contents flattens this group so Beauty Salon / TOUCH become
+      /* display:contents flattens this group so Beauty & Wellness / TOUCH become
          direct flex children of .footer-head, reorderable like the hero. */
       .footer-title-right-group { display: contents; }
-      .footer-beauty-tag { order: 1; margin: 0 0 6px; font-size: 1.05rem; }
+      .footer-beauty-tag { order: 1; margin: 0 0 6px; font-size: clamp(11px,2.6vw,18px); white-space:nowrap; }
       .footer-title-left { order: 2; }
       .footer-title-right-group .footer-title-word { order: 3; }
       /* Same gradient-clip treatment as .hero-title-word, scaled down to fit
@@ -1110,11 +1110,11 @@
 
     /* ── 320px-class phones ── (same fix as the home page footer) The
        footer's right-half column is only ~110px wide here: the Book pill ran
-       past the gold border and "Beauty Salon" broke onto two lines. */
+       past the gold border and "Beauty & Wellness" broke onto two lines. */
     @media (max-width: 359px) {
       #bookBtn, #footerBookBtn { padding: 8px 10px; gap: 6px; }
       #footerBookAnchor { width: auto; }
-      .footer-beauty-tag { font-size: 0.9rem; white-space: nowrap; }
+      .footer-beauty-tag { font-size: 11px; white-space: nowrap; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1331,12 +1331,12 @@
       </div>
       <div class="footer-title-right-group">
         <span class="footer-title-word from-right" id="footerWordTouch">TOUCH</span>
-        <div class="footer-beauty-tag">Beauty Salon</div>
+        <div class="footer-beauty-tag">Beauty &amp; Wellness</div>
       </div>
     </div>
     <div class="footer-head-sub">
       <div class="footer-top-right">
-        <p class="footer-location">Beauty Salon in the beautiful island of <em>Curaçao</em></p>
+        <p class="footer-location">Beauty &amp; Wellness on the beautiful island of <em>Curaçao</em></p>
 
         <!-- Real, statically-laid-out button — NOT position:fixed, no JS
              position tracking. Warp-fades in via the footer parallax
@@ -2221,7 +2221,7 @@ document.querySelectorAll('.btn-gold').forEach(attachBtnSwap);
   const location  = document.querySelector('.footer-location');
   if (!unique || !touch) return;
 
-  // Beauty Salon tag + Curaçao line stay hidden until the UNIQUE/TOUCH
+  // Beauty & Wellness tag + Curaçao line stay hidden until the UNIQUE/TOUCH
   // slide-in finishes (0.9s, +0.08s delay on TOUCH — see .revealed rules).
   const subEls = [beautyTag, location].filter(Boolean);
   if (subEls.length && typeof gsap !== 'undefined') gsap.set(subEls, { opacity: 0, y: 16 });
